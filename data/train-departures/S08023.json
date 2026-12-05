@@ -1,0 +1,42 @@
+{
+  "station": "S08023",
+  "updatedAt": "2026-12-05T20:23:45Z",
+  "departures": [
+    {
+      "compOrarioPartenza": "21:23",
+      "destinazione": "VALLE DELL'ANIENE-MANDELA-SAMBUCI",
+      "ritardo": 1,
+      "binarioEffettivoPartenzaDescrizione": "3",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20786
+    },
+    {
+      "compOrarioPartenza": "21:45",
+      "destinazione": "VALLE DELL'ANIENE-MANDELA-SAMBUCI",
+      "ritardo": 2,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20056
+    },
+    {
+      "compOrarioPartenza": "22:46",
+      "destinazione": "ROMA TERMINI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4561
+    },
+    {
+      "compOrarioPartenza": "22:48",
+      "destinazione": "TIVOLI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12778
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "station": "S08409",
+  "updatedAt": "2026-12-05T20:23:45Z",
+  "departures": [
+    {
+      "compOrarioPartenza": "21:12",
+      "destinazione": "LADISPOLI-CERVETERI",
+      "ritardo": 0,
+      "binarioEffettivoPartenzaDescrizione": "27",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 88612
+    },
+    {
+      "compOrarioPartenza": "21:17",
+      "destinazione": "ANCONA",
+      "ritardo": -1,
+      "binarioEffettivoPartenzaDescrizione": "II EST",
+      "binarioProgrammatoPartenzaDescrizione": "2 EST",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4160
+    },
+    {
+      "compOrarioPartenza": "21:20",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": 0,
+      "binarioEffettivoPartenzaDescrizione": "24",
+      "binarioProgrammatoPartenzaDescrizione": "23",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4684
+    },
+    {
+      "compOrarioPartenza": "21:21",
+      "destinazione": "ALBANO LAZIALE",
+      "ritardo": 0,
+      "binarioEffettivoPartenzaDescrizione": "20 BIS",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20047
+    },
+    {
+      "compOrarioPartenza": "21:25",
+      "destinazione": "SALERNO",
+      "ritardo": -1,
+      "binarioEffettivoPartenzaDescrizione": "11",
+      "binarioProgrammatoPartenzaDescrizione": "11",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 9653
+    },
+    {
+      "compOrarioPartenza": "21:28",
+      "destinazione": "CASSINO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": "19",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12651
+    },
+    {
+      "compOrarioPartenza": "21:35",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "24",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4686
+    },
+    {
+      "compOrarioPartenza": "21:42",
+      "destinazione": "NETTUNO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": "13",
+      "binarioProgrammatoPartenzaDescrizione": "13",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20281
+    },
+    {
+      "compOrarioPartenza": "21:48",
+      "destinazione": "FIRENZE SANTA MARIA NOVELLA",
+      "ritardo": -5,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "9",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 9674
+    },
+    {
+      "compOrarioPartenza": "21:50",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "23",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4688
+    },
+    {
+      "compOrarioPartenza": "21:53",
+      "destinazione": "NAPOLI CENTRALE",
+      "ritardo": 19,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "6",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 9657
+    },
+    {
+      "compOrarioPartenza": "22:00",
+      "destinazione": "VELLETRI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": "18",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20181
+    },
+    {
+      "compOrarioPartenza": "22:05",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "24",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4690
+    },
+    {
+      "compOrarioPartenza": "22:06",
+      "destinazione": "FORMIA-GAETA",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "14",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12665
+    },
+    {
+      "compOrarioPartenza": "22:12",
+      "destinazione": "LADISPOLI-CERVETERI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12668
+    },
+    {
+      "compOrarioPartenza": "22:20",
+      "destinazione": "NAPOLI CENTRALE",
+      "ritardo": 1,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "8",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 9661
+    },
+    {
+      "compOrarioPartenza": "22:28",
+      "destinazione": "FROSINONE",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": "20",
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12719
+    },
+    {
+      "compOrarioPartenza": "22:35",
+      "destinazione": "NAPOLI CENTRALE",
+      "ritardo": 2,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 9435
+    },
+    {
+      "compOrarioPartenza": "22:35",
+      "destinazione": "TRIESTE CENTRALE",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "17",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 774
+    },
+    {
+      "compOrarioPartenza": "22:35",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "24",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4694
+    },
+    {
+      "compOrarioPartenza": "22:40",
+      "destinazione": "NAPOLI CENTRALE",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "13",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 8223
+    },
+    {
+      "compOrarioPartenza": "22:45",
+      "destinazione": "CIAMPINO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "18",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20049
+    },
+    {
+      "compOrarioPartenza": "22:48",
+      "destinazione": "TERNI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "2 EST",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4538
+    },
+    {
+      "compOrarioPartenza": "23:00",
+      "destinazione": "BOLZANO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "5",
+      "compTipologiaTreno": "nazionale",
+      "numeroTreno": 764
+    }
+  ]
+}

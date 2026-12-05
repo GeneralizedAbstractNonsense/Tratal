@@ -9,36 +9,6 @@ function escapeHTML(value) {
     })[character]);
 }
 
-function formatViaggiaTrenoDate(date) {
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Europe/Rome',
-        weekday: 'short',
-        month: 'short',
-        day: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hourCycle: 'h23'
-    }).formatToParts(date).map(({ type, value }) => [type, value]));
-    const monthNumber = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(parts.month) + 1;
-    const utcFromRome = Date.UTC(
-        Number(parts.year),
-        monthNumber - 1,
-        Number(parts.day),
-        Number(parts.hour),
-        Number(parts.minute),
-        Number(parts.second)
-    );
-    const currentUtc = Math.floor(date.getTime() / 1000) * 1000;
-    const offsetMinutes = Math.round((utcFromRome - currentUtc) / 60000);
-    const offsetSign = offsetMinutes >= 0 ? '+' : '-';
-    const absoluteOffset = Math.abs(offsetMinutes);
-    const offset = `${offsetSign}${String(Math.floor(absoluteOffset / 60)).padStart(2, '0')}${String(absoluteOffset % 60).padStart(2, '0')}`;
-
-    return `${parts.weekday} ${parts.month} ${parts.day} ${parts.year} ${parts.hour}:${parts.minute}:${parts.second} GMT${offset}`;
-}
-
 const trainDepartureRequests = new Map();
 
 async function fetchTrainDepartures(stationId) {
@@ -47,36 +17,16 @@ async function fetchTrainDepartures(stationId) {
     }
 
     const request = (async () => {
-        const requestDate = encodeURIComponent(formatViaggiaTrenoDate(new Date()));
-        const targetUrl = `http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/partenze/${encodeURIComponent(stationId)}/${requestDate}`;
-        const proxyUrls = [
-            `https://api.cors.lol/?url=${encodeURIComponent(targetUrl)}`,
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
-        ];
-        const controllers = [];
-        try {
-            return await Promise.any(proxyUrls.map(async proxyUrl => {
-                const controller = new AbortController();
-                controllers.push(controller);
-                const timeout = setTimeout(() => controller.abort(), 6000);
-                try {
-                    const response = await fetch(proxyUrl, {
-                        cache: 'no-store',
-                        signal: controller.signal
-                    });
-                    if (!response.ok) throw new Error(`Proxy HTTP ${response.status}`);
-                    const data = await response.json();
-                    if (!Array.isArray(data)) throw new Error('Invalid ViaggiaTreno response');
-                    return data;
-                } finally {
-                    clearTimeout(timeout);
-                }
-            }));
-        } catch (error) {
-            throw new Error(`Neither CORS proxy returned train departures within 6 seconds: ${error.message}`);
-        } finally {
-            controllers.forEach(controller => controller.abort());
+        const feedUrl = new URL(`data/train-departures/${encodeURIComponent(stationId)}.json`, document.baseURI);
+        feedUrl.searchParams.set('updated', Date.now().toString());
+        const response = await fetch(feedUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Departure snapshot HTTP ${response.status}`);
+
+        const snapshot = await response.json();
+        if (!snapshot || !Array.isArray(snapshot.departures) || !Number.isFinite(Date.parse(snapshot.updatedAt))) {
+            throw new Error('Invalid departure snapshot');
         }
+        return snapshot;
     })();
 
     trainDepartureRequests.set(stationId, request);
@@ -151,7 +101,8 @@ const TransportComponents = {
                 container.innerHTML = '<div class="timetable-placeholder">Loading departures...</div>';
                 refreshBtn.disabled = true;
                 try {
-                    const trains = await fetchTrainDepartures(stationId);
+                    const snapshot = await fetchTrainDepartures(stationId);
+                    const trains = snapshot.departures;
 
                     const normalize = value => String(value ?? '')
                         .normalize('NFD')
@@ -169,8 +120,7 @@ const TransportComponents = {
                         return minutes(a.compOrarioPartenza) - minutes(b.compOrarioPartenza);
                     });
 
-                    const now = new Date();
-                    updateLabel.innerText = `Last updated: ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+                    updateLabel.innerText = `Data updated: ${new Date(snapshot.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
 
                     if (!filtered || filtered.length === 0) {
                         container.innerHTML = '<div class="timetable-placeholder">No matching departures at this time.</div>';
@@ -198,9 +148,10 @@ const TransportComponents = {
                     container.innerHTML = html;
                 } catch (err) {
                     console.error('Failed to load ViaggiaTreno departures:', err);
+                    const message = escapeHTML(err instanceof Error ? err.message : 'Unknown error');
                     container.innerHTML = `
                         <div class="timetable-placeholder">
-                            Could not load live departures. Try again or open the RFI monitor.
+                            Could not load departures (${message}). Try again or open the RFI monitor.
                         </div>`;
                 } finally {
                     refreshBtn.disabled = false;
