@@ -1,14 +1,17 @@
-const CACHE_NAME = 'trasporti-v5';
+const CACHE_NAME = 'trasporti-v6';
 const ASSETS = [
   './',
   './index.html',
   './route.html',
+  './route-builder.html',
   './style.css',
+  './route-builder.css',
   './manifest.json',
   './routes.json',
   './data/train-departures/S08023.json',
   './data/train-departures/S08409.json',
   './js/routes.js',
+  './js/route-builder.js',
   './js/components.js',
   './js/atac.js'
 ];

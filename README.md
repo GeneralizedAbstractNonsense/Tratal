@@ -37,6 +37,33 @@ Beyond route timetables, the dashboard aggregates transit alerts (such as strike
 ## How was this application developed?
 Gemini free plan was used to generate an initial draft, which I then reviewed, edited and refined as needed.
 
+## Using This Repository
+
+This repository contains the Tratal PWA and its route data. The published site is served from the `main` branch at the repository root with GitHub Pages. To use your own copy, fork or clone the repository, enable GitHub Pages for `main` / `/(root)`, and open the published site. No build step or package installation is required.
+
+For local development, clone the repository and serve its root over HTTP (for example, run `python3 -m http.server 8000` from the repository folder), then open `http://localhost:8000/`. Serving over HTTP is needed for the service worker and local JSON fetches.
+
+### Create, Import, and Publish Routes
+
+1. Open **Create / edit routes** from the app, or go directly to [`route-builder.html`](./route-builder.html).
+2. Edit the example routes, choose **Start fresh**, or import an existing `routes.json`.
+3. Add routes, travel options, and transport steps. The editor shows the fields needed for ATAC, Cotral, and Trenitalia and lets you reorder steps.
+4. Choose **Export JSON** to download a validated `routes.json`.
+5. To use the file only on one device, open the PWA and choose **Import routes JSON**; the imported routes replace the defaults in that browser.
+6. To publish routes as the repository defaults, replace the repository-root `routes.json` with the exported file and commit/push the change to `main`. Every device using the site will then load the new defaults unless it has its own locally imported routes. Choose **Restore default routes** in the PWA to remove a local override.
+
+Keep route IDs unique and use only the step types `atac`, `cotral`, and `trenitalia`. For Cotral steps, provide the complete timetable URL; for ATAC steps, provide the exact line codes; for train steps, provide a ViaggiaTreno station code, optional comma-separated destination filters, and (optionally) the RFI monitor URL.
+
+### Trenitalia Departures and Stop Details
+
+The browser cannot directly read ViaggiaTreno because its API does not allow cross-origin browser requests. Instead, [`.github/workflows/refresh-trenitalia.yml`](./.github/workflows/refresh-trenitalia.yml) runs every five minutes and can also be started manually from the repository’s **Actions** tab. It fetches the departures and the official `andamentoTreno` stop list on GitHub Actions, then publishes same-origin JSON files under `data/train-departures/`. A snapshot commit is made only when the data changes. The workflow needs the repository’s default Actions token to have **Read and write permissions** under **Settings → Actions → General → Workflow permissions**, and Actions must be enabled.
+
+Train rows expand when tapped to show their stops, scheduled/observed times, platforms, and any reported delay. The stop details are refreshed with the departures feed; the editor does not need API credentials. The feed collects stop lists for up to the first eight trains matching each configured train step’s filter. If you add a train station, update and publish `routes.json`; the workflow discovers station codes and filters from that file. A route imported only into one browser does not change the repository feed, so add its station/filter to the repository file as well if you need stop details for it on the published site.
+
+The existing **RFI Monitor** links remain route data (`rfiUrl`) and are shown as direct links beside the departures; editing the routes does not rewrite them. Snapshot timestamps appear in the timetable, and the latest saved snapshot can also be used offline.
+
+The route editor uses responsive, touch-friendly controls, clear form labels, visible keyboard focus, system light/dark appearance, and reduced-motion preferences, following the general accessibility and interaction principles in [Apple’s Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/).
+
 ## Technical Notes
 
 ### ATAC Timetable Integration and Route Code Extraction
@@ -49,12 +76,6 @@ To identify the specific route codes (`pathCode`) used by ATAC's backend (such a
 4. Located outgoing `GET` requests targeting `proxy.ashx` formatted as:
    `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=CODE&daysFromNow=0`
 5. Extracted the exact `pathCode` values and embedded them directly into HTML attributes (e.g., `data-atac-lines="492A, 163R, 545R, 71A, MEBA, METROB1R, ..."`).
-
-### Importing Personal Routes
-From the PWA home screen, choose **Import routes JSON** and select a JSON file with the same structure as [`routes.json`](./routes.json). The imported route list replaces the defaults and is saved locally in that browser on that device; choose **Restore default routes** to remove it. Route IDs must be unique, and route steps must use one of the supported types: `atac`, `cotral`, or `trenitalia`.
-
-### Trenitalia Live Departures
-Train departures are fetched server-side from ViaggiaTreno by the GitHub Actions workflow every five minutes and published as same-origin JSON snapshots. This avoids browser CORS restrictions and third-party proxy availability. The workflow commits a snapshot only when its train data changes. Results are filtered by the comma-separated destinations configured on each `trenitalia` step, ordered by departure time, and show delay and platform information when provided by the service. The automatic feed covers station codes used by the default `routes.json`; add a station to that file to include it in the scheduled feed. The app can show the latest saved snapshot offline; if the feed is unavailable, use the linked RFI monitor.
 
 ### Weather Data Integration and Local Accuracy
 * **Forecast Accuracy and ilMeteo:** *ilMeteo.it* was chosen as the primary weather reference for external links because it consistently delivers the most precise local forecasts according to my experience.

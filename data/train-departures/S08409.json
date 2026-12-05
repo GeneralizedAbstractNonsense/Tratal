@@ -1,69 +1,39 @@
 {
   "station": "S08409",
-  "updatedAt": "2026-12-05T20:23:45Z",
+  "updatedAt": "2026-12-05T20:38:15Z",
   "departures": [
-    {
-      "compOrarioPartenza": "21:12",
-      "destinazione": "LADISPOLI-CERVETERI",
-      "ritardo": 0,
-      "binarioEffettivoPartenzaDescrizione": "27",
-      "binarioProgrammatoPartenzaDescrizione": null,
-      "compTipologiaTreno": "regionale",
-      "numeroTreno": 88612
-    },
-    {
-      "compOrarioPartenza": "21:17",
-      "destinazione": "ANCONA",
-      "ritardo": -1,
-      "binarioEffettivoPartenzaDescrizione": "II EST",
-      "binarioProgrammatoPartenzaDescrizione": "2 EST",
-      "compTipologiaTreno": "regionale",
-      "numeroTreno": 4160
-    },
-    {
-      "compOrarioPartenza": "21:20",
-      "destinazione": "FIUMICINO AEROPORTO",
-      "ritardo": 0,
-      "binarioEffettivoPartenzaDescrizione": "24",
-      "binarioProgrammatoPartenzaDescrizione": "23",
-      "compTipologiaTreno": "regionale",
-      "numeroTreno": 4684
-    },
-    {
-      "compOrarioPartenza": "21:21",
-      "destinazione": "ALBANO LAZIALE",
-      "ritardo": 0,
-      "binarioEffettivoPartenzaDescrizione": "20 BIS",
-      "binarioProgrammatoPartenzaDescrizione": null,
-      "compTipologiaTreno": "regionale",
-      "numeroTreno": 20047
-    },
     {
       "compOrarioPartenza": "21:25",
       "destinazione": "SALERNO",
-      "ritardo": -1,
+      "ritardo": 1,
       "binarioEffettivoPartenzaDescrizione": "11",
       "binarioProgrammatoPartenzaDescrizione": "11",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 9653
+      "numeroTreno": 9653,
+      "codOrigine": "S01700",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:28",
       "destinazione": "CASSINO",
-      "ritardo": null,
+      "ritardo": 1,
       "binarioEffettivoPartenzaDescrizione": "19",
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 12651
+      "numeroTreno": 12651,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:35",
       "destinazione": "FIUMICINO AEROPORTO",
-      "ritardo": null,
-      "binarioEffettivoPartenzaDescrizione": null,
+      "ritardo": 0,
+      "binarioEffettivoPartenzaDescrizione": "24",
       "binarioProgrammatoPartenzaDescrizione": "24",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4686
+      "numeroTreno": 4686,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:42",
@@ -72,34 +42,42 @@
       "binarioEffettivoPartenzaDescrizione": "13",
       "binarioProgrammatoPartenzaDescrizione": "13",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 20281
+      "numeroTreno": 20281,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:48",
       "destinazione": "FIRENZE SANTA MARIA NOVELLA",
-      "ritardo": -5,
-      "binarioEffettivoPartenzaDescrizione": null,
+      "ritardo": -2,
+      "binarioEffettivoPartenzaDescrizione": "3",
       "binarioProgrammatoPartenzaDescrizione": "9",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 9674
+      "numeroTreno": 9674,
+      "codOrigine": "S09218",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:50",
       "destinazione": "FIUMICINO AEROPORTO",
       "ritardo": null,
-      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioEffettivoPartenzaDescrizione": "23",
       "binarioProgrammatoPartenzaDescrizione": "23",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4688
+      "numeroTreno": 4688,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:53",
       "destinazione": "NAPOLI CENTRALE",
-      "ritardo": 19,
+      "ritardo": 16,
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "6",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 9657
+      "numeroTreno": 9657,
+      "codOrigine": "S01700",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:00",
@@ -108,7 +86,9 @@
       "binarioEffettivoPartenzaDescrizione": "18",
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 20181
+      "numeroTreno": 20181,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:05",
@@ -117,16 +97,20 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "24",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4690
+      "numeroTreno": 4690,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:06",
       "destinazione": "FORMIA-GAETA",
       "ritardo": null,
-      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioEffettivoPartenzaDescrizione": "14",
       "binarioProgrammatoPartenzaDescrizione": "14",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 12665
+      "numeroTreno": 12665,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:12",
@@ -135,16 +119,20 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 12668
+      "numeroTreno": 12668,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:20",
       "destinazione": "NAPOLI CENTRALE",
-      "ritardo": 1,
+      "ritardo": 3,
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "8",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 9661
+      "numeroTreno": 9661,
+      "codOrigine": "S01700",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:28",
@@ -153,7 +141,9 @@
       "binarioEffettivoPartenzaDescrizione": "20",
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 12719
+      "numeroTreno": 12719,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:35",
@@ -162,7 +152,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 9435
+      "numeroTreno": 9435,
+      "codOrigine": "S02593",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:35",
@@ -171,7 +163,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "17",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 774
+      "numeroTreno": 774,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:35",
@@ -180,7 +174,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "24",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4694
+      "numeroTreno": 4694,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:40",
@@ -189,7 +185,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "13",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 8223
+      "numeroTreno": 8223,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:45",
@@ -198,7 +196,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "18",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 20049
+      "numeroTreno": 20049,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:48",
@@ -207,7 +207,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "2 EST",
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4538
+      "numeroTreno": 4538,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "23:00",
@@ -216,7 +218,31 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": "5",
       "compTipologiaTreno": "nazionale",
-      "numeroTreno": 764
+      "numeroTreno": 764,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
+    },
+    {
+      "compOrarioPartenza": "23:05",
+      "destinazione": "FIUMICINO AEROPORTO",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "24",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 4692,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
+    },
+    {
+      "compOrarioPartenza": "23:11",
+      "destinazione": "FORMIA-GAETA",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": "17",
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 12667,
+      "codOrigine": "S08409",
+      "dataPartenzaTreno": 1796425200000
     }
   ]
 }

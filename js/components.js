@@ -10,6 +10,7 @@ function escapeHTML(value) {
 }
 
 const trainDepartureRequests = new Map();
+let trainWidgetSequence = 0;
 
 async function fetchTrainDepartures(stationId) {
     if (trainDepartureRequests.has(stationId)) {
@@ -68,6 +69,7 @@ const TransportComponents = {
 
     initTrenitalia() {
         document.querySelectorAll('[data-treni-station]').forEach(widget => {
+            const widgetId = trainWidgetSequence++;
             const stationId = widget.dataset.treniStation;
             const filter = widget.dataset.treniFilter
                 ? widget.dataset.treniFilter.split(',').map(destination => destination.trim()).filter(Boolean)
@@ -88,6 +90,7 @@ const TransportComponents = {
                     <span class="update-label train-last-update" style="font-size:0.8rem; color:var(--text-muted)">Last updated: --:--</span>
                 </div>
                 ${filter.length ? `<p class="train-filter-label">Showing trains to: ${escapeHTML(filter.join(', '))}</p>` : ''}
+                <p class="train-hint">Tap a train to view its stops.</p>
                 <div class="train-list-container">
                     <div class="timetable-placeholder">Loading departures...</div>
                 </div>
@@ -120,7 +123,12 @@ const TransportComponents = {
                         return minutes(a.compOrarioPartenza) - minutes(b.compOrarioPartenza);
                     });
 
-                    updateLabel.innerText = `Data updated: ${new Date(snapshot.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+                    updateLabel.innerText = `Data updated: ${new Date(snapshot.updatedAt).toLocaleTimeString([], {
+                        timeZone: 'Europe/Rome',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hourCycle: 'h23'
+                    })}`;
 
                     if (!filtered || filtered.length === 0) {
                         container.innerHTML = '<div class="timetable-placeholder">No matching departures at this time.</div>';
@@ -128,24 +136,64 @@ const TransportComponents = {
                     }
 
                     let html = '<div class="train-list">';
-                    filtered.slice(0, 8).forEach(t => {
+                    filtered.slice(0, 8).forEach((t, index) => {
                         const delay = Number(t.ritardo) || 0;
                         const statusClass = delay > 0 ? 'delay' : 'ontime';
                         const statusText = delay > 0 ? `+${delay} min` : 'On time';
                         const track = t.binarioEffettivoPartenzaDescrizione || t.binarioProgrammatoPartenzaDescrizione || '--';
+                        const stopsId = `train-stops-${widgetId}-${index}`;
+                        const stops = Array.isArray(t.fermate) && t.fermate.length
+                            ? `<ol class="train-stops-list">${t.fermate.map(stop => {
+                                const arrival = formatTrainStopTime('Arr', stop.actualArrival, stop.scheduledArrival);
+                                const departure = formatTrainStopTime('Dep', stop.actualDeparture, stop.scheduledDeparture);
+                                const times = [arrival, departure].filter(Boolean).join(' · ');
+                                const platforms = [
+                                    stop.arrivalPlatform ? `Arr. platform ${stop.arrivalPlatform}` : '',
+                                    stop.departurePlatform ? `Dep. platform ${stop.departurePlatform}` : ''
+                                ].filter(Boolean).join(' · ');
+                                const delay = Math.max(Number(stop.arrivalDelay) || 0, Number(stop.departureDelay) || 0);
+                                const status = stop.cancelled
+                                    ? 'Stop cancelled'
+                                    : delay > 0
+                                        ? `Delay +${delay} min`
+                                        : '';
+
+                                return `
+                                    <li class="train-stop ${stop.cancelled ? 'cancelled' : ''}">
+                                        <span class="train-stop-marker" aria-hidden="true"></span>
+                                        <span class="train-stop-content">
+                                            <span class="train-stop-name">${escapeHTML(stop.station || 'Station')}</span>
+                                            ${times ? `<span class="train-stop-times">${escapeHTML(times)}</span>` : ''}
+                                            ${platforms ? `<span class="train-stop-platform">${escapeHTML(platforms)}</span>` : ''}
+                                            ${status ? `<span class="train-stop-status">${escapeHTML(status)}</span>` : ''}
+                                        </span>
+                                    </li>`;
+                            }).join('')}</ol>`
+                            : '<p class="train-stops-unavailable">Stop details are not available for this train in the latest update.</p>';
 
                         html += `
-                            <div class="train-item">
-                                <div><span class="train-time">${escapeHTML(t.compOrarioPartenza || '--:--')}</span></div>
-                                <div style="flex:1; margin:0 12px;">
-                                    <div class="train-dest">${escapeHTML(t.destinazione || 'Destinazione non disponibile')}</div>
-                                    <div class="train-meta">${escapeHTML(t.compTipologiaTreno || 'REG')} ${escapeHTML(t.numeroTreno || '')} • Platform ${escapeHTML(track)}</div>
-                                </div>
+                            <div class="train-departure">
+                              <button type="button" class="train-item" aria-expanded="false" aria-controls="${stopsId}">
+                                <span class="train-time">${escapeHTML(t.compOrarioPartenza || '--:--')}</span>
+                                <span class="train-summary">
+                                    <span class="train-dest">${escapeHTML(t.destinazione || 'Destinazione non disponibile')}</span>
+                                    <span class="train-meta">${escapeHTML(t.compTipologiaTreno || 'REG')} ${escapeHTML(t.numeroTreno || '')} • Platform ${escapeHTML(track)}</span>
+                                </span>
                                 <span class="status-badge ${statusClass}">${escapeHTML(statusText)}</span>
+                                <span class="train-expand-icon" aria-hidden="true">⌄</span>
+                              </button>
+                              <div class="train-stops" id="${stopsId}" hidden>${stops}</div>
                             </div>`;
                     });
                     html += '</div>';
                     container.innerHTML = html;
+                    container.querySelectorAll('.train-item').forEach(button => {
+                        button.addEventListener('click', () => {
+                            const expanded = button.getAttribute('aria-expanded') === 'true';
+                            button.setAttribute('aria-expanded', String(!expanded));
+                            button.nextElementSibling.hidden = expanded;
+                        });
+                    });
                 } catch (err) {
                     console.error('Failed to load ViaggiaTreno departures:', err);
                     const message = escapeHTML(err instanceof Error ? err.message : 'Unknown error');
@@ -163,6 +211,25 @@ const TransportComponents = {
         });
     }
 };
+
+function formatTrainStopTime(label, actual, scheduled) {
+    const format = timestamp => {
+        if (timestamp === null || timestamp === undefined || timestamp === '' || !Number.isFinite(Number(timestamp))) return '';
+        return new Intl.DateTimeFormat([], {
+            timeZone: 'Europe/Rome',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23'
+        }).format(new Date(Number(timestamp)));
+    };
+    const actualTime = format(actual);
+    const scheduledTime = format(scheduled);
+    if (!actualTime && !scheduledTime) return '';
+    if (actualTime && scheduledTime && actualTime !== scheduledTime) {
+        return `${label} ${actualTime} (scheduled ${scheduledTime})`;
+    }
+    return `${label} ${actualTime || scheduledTime}`;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     TransportComponents.initCotral();

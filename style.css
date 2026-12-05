@@ -338,10 +338,28 @@ header {
 
 .train-list { display: flex; flex-direction: column; gap: 10px; }
 .train-filter-label { margin-bottom: 10px; color: var(--text-muted); font-size: 0.8rem; }
-.train-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.train-hint { margin: -4px 0 10px; color: var(--text-subtle); font-size: 0.76rem; }
+.train-departure { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--bg); }
+.train-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 56px; padding: 12px 16px; background: var(--bg); border: 0; color: var(--text-main); text-align: left; cursor: pointer; font-family: inherit; }
+.train-item:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.train-item:hover { background: var(--surface); }
 .train-time { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+.train-summary { display: flex; flex: 1; min-width: 0; flex-direction: column; margin: 0 8px; }
 .train-dest { font-size: 0.9rem; font-weight: 600; }
 .train-meta { font-size: 0.78rem; color: var(--text-muted); }
 .status-badge { padding: 4px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; }
 .status-badge.ontime { background-color: var(--success-bg); color: var(--success); }
 .status-badge.delay { background-color: var(--warning-bg); color: var(--warning); }
+.train-expand-icon { color: var(--text-muted); transition: transform 0.2s ease; }
+.train-item[aria-expanded="true"] .train-expand-icon { transform: rotate(180deg); }
+.train-stops { padding: 8px 16px 16px; border-top: 1px solid var(--border); }
+.train-stops-list { list-style: none; }
+.train-stop { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; min-height: 54px; }
+.train-stop:not(:last-child)::after { position: absolute; top: 17px; bottom: -1px; left: 7px; width: 2px; background: var(--border); content: ""; }
+.train-stop-marker { z-index: 1; width: 16px; height: 16px; margin-top: 3px; border: 3px solid var(--primary); border-radius: 50%; background: var(--bg); }
+.train-stop-content { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 3px 12px; padding-bottom: 12px; }
+.train-stop-name { flex-basis: 100%; font-size: 0.9rem; font-weight: 650; }
+.train-stop-times, .train-stop-platform, .train-stop-status { color: var(--text-muted); font-size: 0.78rem; }
+.train-stop-status { color: var(--warning); font-weight: 650; }
+.train-stop.cancelled .train-stop-name { color: var(--danger-text); text-decoration: line-through; }
+.train-stops-unavailable { padding: 8px 0; color: var(--text-muted); font-size: 0.85rem; }

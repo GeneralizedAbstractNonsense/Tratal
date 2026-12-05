@@ -108,5 +108,5 @@ const RouteStore = (() => {
         localStorage.removeItem(storageKey);
     }
 
-    return { load, save, reset, escapeHTML };
+    return { load, save, reset, validate, escapeHTML };
 })();

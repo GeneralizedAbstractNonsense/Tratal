@@ -1,6 +1,6 @@
 {
   "station": "S08023",
-  "updatedAt": "2026-12-05T20:23:45Z",
+  "updatedAt": "2026-12-05T20:37:33Z",
   "departures": [
     {
       "compOrarioPartenza": "21:23",
@@ -9,16 +9,20 @@
       "binarioEffettivoPartenzaDescrizione": "3",
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 20786
+      "numeroTreno": 20786,
+      "codOrigine": "S08217",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "21:45",
       "destinazione": "VALLE DELL'ANIENE-MANDELA-SAMBUCI",
-      "ritardo": 2,
+      "ritardo": 1,
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 20056
+      "numeroTreno": 20056,
+      "codOrigine": "S08217",
+      "dataPartenzaTreno": 1796425200000
     },
     {
       "compOrarioPartenza": "22:46",
@@ -27,7 +31,107 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 4561
+      "numeroTreno": 4561,
+      "codOrigine": "S08512",
+      "dataPartenzaTreno": 1796425200000,
+      "fermate": [
+        {
+          "station": "VALLE DELL'ANIENE-MANDELA-SAMBUCI",
+          "scheduledArrival": null,
+          "scheduledDeparture": 1796505480000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": "III",
+          "cancelled": false
+        },
+        {
+          "station": "CASTEL MADAMA",
+          "scheduledArrival": 1796505840000,
+          "scheduledDeparture": 1796505900000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "TIVOLI",
+          "scheduledArrival": 1796506320000,
+          "scheduledDeparture": 1796506380000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "GUIDONIA-MONTECELIO",
+          "scheduledArrival": 1796507100000,
+          "scheduledDeparture": 1796507160000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "TIVOLI TERME",
+          "scheduledArrival": 1796507460000,
+          "scheduledDeparture": 1796507520000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "LUNGHEZZA",
+          "scheduledArrival": 1796507880000,
+          "scheduledDeparture": 1796507940000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "PONTE DI NONA",
+          "scheduledArrival": 1796508060000,
+          "scheduledDeparture": 1796508120000,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        },
+        {
+          "station": "ROMA TERMINI",
+          "scheduledArrival": 1796509200000,
+          "scheduledDeparture": null,
+          "actualArrival": null,
+          "actualDeparture": null,
+          "arrivalDelay": 0,
+          "departureDelay": 0,
+          "arrivalPlatform": null,
+          "departurePlatform": null,
+          "cancelled": false
+        }
+      ]
     },
     {
       "compOrarioPartenza": "22:48",
@@ -36,7 +140,9 @@
       "binarioEffettivoPartenzaDescrizione": null,
       "binarioProgrammatoPartenzaDescrizione": null,
       "compTipologiaTreno": "regionale",
-      "numeroTreno": 12778
+      "numeroTreno": 12778,
+      "codOrigine": "S08217",
+      "dataPartenzaTreno": 1796425200000
     }
   ]
 }

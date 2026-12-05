@@ -152,7 +152,7 @@
           "subtitle": "Departures from Rome Tiburtina to Guidonia Montecelio",
           "type": "trenitalia",
           "station": "S08409",
-          "filter": "GUIDONIA,TIVOLI,AVEZZANO,MANDELA,SUBIACO,PESCARA,SULMONA",
+          "filter": "GUIDONIA,TIVOLI,AVEZZANO,MANDELA,SUBIACO,PESCARA,SULMONA,BAGNI,TERME",
           "rfiUrl": "https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?placeId=2385&arrivals=False#infoSuccessiveAnchor"
         },
         {
