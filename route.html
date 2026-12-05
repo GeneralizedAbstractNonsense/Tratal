@@ -27,6 +27,7 @@
         </main>
     </div>
 
+    <script src="js/routes.js" defer></script>
     <script src="js/atac.js" defer></script>
     <script src="js/components.js" defer></script>
     
@@ -56,8 +57,7 @@
             }
 
             try {
-                const res = await fetch('routes.json');
-                const routes = await res.json();
+                const routes = await RouteStore.load();
                 const route = routes.find(r => r.id === routeId);
 
                 if (!route) {
@@ -67,7 +67,7 @@
 
            
                 if (route.link) {
-                    titleEl.innerHTML = `<a href="${route.link}" target="_blank" rel="noopener noreferrer">${route.title}</a>`;
+                    titleEl.innerHTML = `<a href="${RouteStore.escapeHTML(route.link)}" target="_blank" rel="noopener noreferrer">${RouteStore.escapeHTML(route.title)}</a>`;
                 } else {
                     titleEl.textContent = route.title;
                 }
@@ -87,8 +87,8 @@
                         const isActive = idx === 0;
                         html += `
                             <button class="route-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" onclick="selectRoute(${idx + 1}, this)">
-                                <span class="opt-tag">${opt.optTag}</span>
-                                <span class="opt-title">${opt.optTitle}</span>
+                                <span class="opt-tag">${RouteStore.escapeHTML(opt.optTag || '')}</span>
+                                <span class="opt-title">${RouteStore.escapeHTML(opt.optTitle || '')}</span>
                             </button>
                         `;
                     });
@@ -107,20 +107,29 @@
                                     <div class="step-title-group">
                                         <div class="step-title">
                                             <span class="step-number">${step.stepNumber}</span>
-                                            <span>${step.operator}</span>
-                                            <span class="badge">${step.badge}</span>
+                                            <span>${RouteStore.escapeHTML(step.operator)}</span>
+                                            <span class="badge">${RouteStore.escapeHTML(step.badge)}</span>
                                         </div>
-                                        <p class="step-subtitle">${step.subtitle}</p>
+                                        <p class="step-subtitle">
+                                            <span>${RouteStore.escapeHTML(step.subtitle)}</span>
+                                            ${step.time ? `<span class="step-time" aria-label="Tempo indicativo: ${RouteStore.escapeHTML(step.time)}">
+                                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <circle cx="12" cy="12" r="9"></circle>
+                                                    <path d="M12 7v5l3 2"></path>
+                                                </svg>
+                                                <span>${RouteStore.escapeHTML(step.time)}</span>
+                                            </span>` : ''}
+                                        </p>
                                     </div>
                                 </div>
                         `;
 
                         if (step.type === 'cotral') {
-                            html += `<div data-cotral-url="${step.cotralUrl}" data-label="${step.label || 'Cotral Time Table'}"></div>`;
+                            html += `<div data-cotral-url="${RouteStore.escapeHTML(step.cotralUrl)}" data-label="${RouteStore.escapeHTML(step.label || 'Cotral Time Table')}"></div>`;
                         } else if (step.type === 'trenitalia') {
-                            html += `<div data-treni-station="${step.station}" data-treni-filter="${step.filter || ''}" data-rfi-url="${step.rfiUrl || ''}"></div>`;
+                            html += `<div data-treni-station="${RouteStore.escapeHTML(step.station)}" data-treni-filter="${RouteStore.escapeHTML(step.filter || '')}" data-rfi-url="${RouteStore.escapeHTML(step.rfiUrl || '')}"></div>`;
                         } else if (step.type === 'atac') {
-                            html += `<div data-atac-lines="${step.atacLines}"></div>`;
+                            html += `<div data-atac-lines="${RouteStore.escapeHTML(step.atacLines)}"></div>`;
                         }
 
                         html += `</section>`;

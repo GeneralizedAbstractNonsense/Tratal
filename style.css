@@ -254,7 +254,8 @@ header {
     text-transform: uppercase;
 }
 
-.step-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-left: 36px; }
+.step-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-left: 36px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.step-time { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); font-weight: 600; }
 
 .direct-btn {
     display: inline-flex;
@@ -313,6 +314,7 @@ header {
     cursor: pointer;
     font-size: 0.85rem;
 }
+.fetch-btn:disabled { opacity: 0.6; cursor: wait; }
 
 .timetable-wrapper { margin-top: 10px; overflow-x: auto; }
 .atac-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }

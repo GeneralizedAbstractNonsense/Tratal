@@ -31,7 +31,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table (+15/20 min per il 163)",
+            "subtitle": "Time table",
+            "time": "+15/20 min per il 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -62,7 +63,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table (+15/20 min per il 163)",
+            "subtitle": "Time table",
+            "time": "+15/20 min per il 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -93,7 +95,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table (+15/20 min per il 163)",
+            "subtitle": "Time table",
+            "time": "+15/20 min per il 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -137,7 +140,8 @@
           "stepNumber": 1,
           "operator": "ATAC",
           "badge": "Bus",
-          "subtitle": "Verano (+0min, +0min, +42min, +43min) ➔ Stazione Tiburtina",
+          "subtitle": "Verano ➔ Stazione Tiburtina",
+          "time": "+0min, +0min, +42min, +43min",
           "type": "atac",
           "atacLines": "163A, 545A, 71A, 492R"
         },
@@ -170,7 +174,8 @@
           "stepNumber": 1,
           "operator": "ATAC 3NAV",
           "badge": "Bus / Tram",
-          "subtitle": "Verano (+5/10 minuti) ➔ Policlinico",
+          "subtitle": "Verano ➔ Policlinico",
+          "time": "+5/10 minuti",
           "type": "atac",
           "atacLines": "3NAVA"
         },
@@ -178,7 +183,8 @@
           "stepNumber": 2,
           "operator": "Metro B",
           "badge": "Metro",
-          "subtitle": "Policlinico (+25/30 minuti) ➔ Ponte Mammolo (Direzione Rebibbia)",
+          "subtitle": "Policlinico ➔ Ponte Mammolo (Direzione Rebibbia)",
+          "time": "+25/30 minuti",
           "type": "atac",
           "atacLines": "METROBA"
         },
@@ -201,7 +207,8 @@
           "stepNumber": 1,
           "operator": "ATAC 3NAV",
           "badge": "Bus / Tram",
-          "subtitle": "Verano (+5/10 minuti) ➔ Policlinico",
+          "subtitle": "Verano ➔ Policlinico",
+          "time": "+5/10 minuti",
           "type": "atac",
           "atacLines": "3NAVA"
         },
@@ -209,7 +216,8 @@
           "stepNumber": 2,
           "operator": "Metro B",
           "badge": "Metro",
-          "subtitle": "Policlinico (+25/30 minuti) ➔ Roma Tiburtina (Direzione Rebibbia / Jonio)",
+          "subtitle": "Policlinico ➔ Roma Tiburtina (Direzione Rebibbia / Jonio)",
+          "time": "+25/30 minuti",
           "type": "atac",
           "atacLines": "METROBA"
         },

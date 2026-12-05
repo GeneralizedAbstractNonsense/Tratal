@@ -1,20 +1,32 @@
 // js/components.js
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
 const TransportComponents = {
     initCotral() {
         document.querySelectorAll('[data-cotral-url]').forEach(el => {
             const url = el.dataset.cotralUrl;
             const label = el.dataset.label || 'Cotral';
+            const safeLabel = escapeHTML(label);
+            const safeUrl = escapeHTML(url);
             
             el.innerHTML = `
                 <div style="margin-bottom: 12px; display:flex; justify-content:flex-end;">
-                    <a href="${url}" target="_blank" rel="noopener noreferrer" class="direct-btn">
-                        <span>${label}</span>
+                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="direct-btn">
+                        <span>${safeLabel}</span>
                         <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                     </a>
                 </div>
                 <div class="iframe-container">
-                    <iframe src="${url}" 
-                            title="${label}" 
+                    <iframe src="${safeUrl}"
+                            title="${safeLabel}"
                             loading="lazy" 
                             style="background-color: #000000; opacity: 0; transition: opacity 0.4s ease;" 
                             onload="this.style.opacity='1'">
@@ -27,7 +39,9 @@ const TransportComponents = {
     initTrenitalia() {
         document.querySelectorAll('[data-treni-station]').forEach(widget => {
             const stationId = widget.dataset.treniStation;
-            const filter = widget.dataset.treniFilter ? widget.dataset.treniFilter.split(',') : [];
+            const filter = widget.dataset.treniFilter
+                ? widget.dataset.treniFilter.split(',').map(destination => destination.trim()).filter(Boolean)
+                : [];
             const rfiUrl = widget.dataset.rfiUrl || '';
 
             widget.innerHTML = `
@@ -54,20 +68,42 @@ const TransportComponents = {
 
             const load = async () => {
                 container.innerHTML = '<div class="timetable-placeholder">Caricamento partenze...</div>';
+                refreshBtn.disabled = true;
                 try {
-                    const dateStr = new Date().toUTCString();
-                    const targetUrl = `http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/partenze/${stationId}/${dateStr}`;
-                    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+                    const targetUrl = `https://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/partenze/${encodeURIComponent(stationId)}/${Date.now()}`;
+                    const proxyUrls = [
+                        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+                        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+                    ];
+                    let trains;
+                    let lastError;
 
-                    let res = await fetch(proxyUrl);
-                    if (!res.ok) {
-                        res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`);
+                    for (const proxyUrl of proxyUrls) {
+                        try {
+                            const response = await fetch(proxyUrl, { cache: 'no-store' });
+                            if (!response.ok) throw new Error(`Proxy HTTP ${response.status}`);
+                            const data = await response.json();
+                            if (!Array.isArray(data)) throw new Error('Risposta Trenitalia non valida');
+                            trains = data;
+                            break;
+                        } catch (error) {
+                            lastError = error;
+                        }
                     }
-                    const trains = await res.json();
+                    if (!trains) {
+                        throw new Error(`Nessun proxy ha restituito le partenze${lastError ? `: ${lastError.message}` : '.'}`);
+                    }
 
                     const filtered = filter.length > 0 
-                        ? trains.filter(t => filter.some(d => (t.destinazione || '').toUpperCase().includes(d.trim().toUpperCase())))
-                        : trains;
+                        ? trains.filter(t => t && filter.some(d => (t.destinazione || '').toUpperCase().includes(d.toUpperCase())))
+                        : trains.filter(Boolean);
+                    filtered.sort((a, b) => {
+                        const minutes = value => {
+                            const match = /^(\d{1,2}):(\d{2})/.exec(String(value || ''));
+                            return match ? Number(match[1]) * 60 + Number(match[2]) : Number.MAX_SAFE_INTEGER;
+                        };
+                        return minutes(a.compOrarioPartenza) - minutes(b.compOrarioPartenza);
+                    });
 
                     const now = new Date();
                     updateLabel.innerText = `Ultimo agg: ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
@@ -79,28 +115,31 @@ const TransportComponents = {
 
                     let html = '<div class="train-list">';
                     filtered.slice(0, 8).forEach(t => {
-                        const delay = t.ritardo || 0;
+                        const delay = Number(t.ritardo) || 0;
                         const statusClass = delay > 0 ? 'delay' : 'ontime';
                         const statusText = delay > 0 ? `+${delay} min` : 'In orario';
                         const track = t.binarioEffettivoPartenzaDescrizione || t.binarioProgrammatoPartenzaDescrizione || '--';
 
                         html += `
                             <div class="train-item">
-                                <div><span class="train-time">${t.compOrarioPartenza || '--:--'}</span></div>
+                                <div><span class="train-time">${escapeHTML(t.compOrarioPartenza || '--:--')}</span></div>
                                 <div style="flex:1; margin:0 12px;">
-                                    <div class="train-dest">${t.destinazione}</div>
-                                    <div class="train-meta">${t.compTipologiaTreno || 'REG'} ${t.numeroTreno} • Binario ${track}</div>
+                                    <div class="train-dest">${escapeHTML(t.destinazione || 'Destinazione non disponibile')}</div>
+                                    <div class="train-meta">${escapeHTML(t.compTipologiaTreno || 'REG')} ${escapeHTML(t.numeroTreno || '')} • Binario ${escapeHTML(track)}</div>
                                 </div>
-                                <span class="status-badge ${statusClass}">${statusText}</span>
+                                <span class="status-badge ${statusClass}">${escapeHTML(statusText)}</span>
                             </div>`;
                     });
                     html += '</div>';
                     container.innerHTML = html;
                 } catch (err) {
+                    console.error('Caricamento partenze Trenitalia non riuscito:', err);
                     container.innerHTML = `
                         <div class="timetable-placeholder">
-                            Impossibile recuperare i dati live in questo momento.
+                            Impossibile caricare le partenze live. Riprova o apri il monitor RFI.
                         </div>`;
+                } finally {
+                    refreshBtn.disabled = false;
                 }
             };
 

@@ -1,7 +1,17 @@
 // js/atac.js
+function escapeATACHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
 const ATAC = {
     async fetchTimetable(pathCode, daysFromNow = 0) {
-        const endpoint = `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${pathCode}&daysFromNow=${daysFromNow}`;
+        const endpoint = `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${encodeURIComponent(pathCode)}&daysFromNow=${encodeURIComponent(daysFromNow)}`;
         const response = await fetch(endpoint);
         if (!response.ok) throw new Error('Errore di rete ATAC');
         const data = await response.json();
@@ -23,15 +33,15 @@ const ATAC = {
                 <thead>
                     <tr>
                         <th>Ora</th>
-                        <th>Minuti di passaggio (${pathCode} — Giorno +${days})</th>
+                        <th>Minuti di passaggio (${escapeATACHTML(pathCode)} — Giorno +${escapeATACHTML(days)})</th>
                     </tr>
                 </thead>
                 <tbody>`;
 
         sorted.forEach(item => {
-            const hour = item.time.padStart(2, '0');
-            const minutes = item.minute ? item.minute.split(' ').join(', ') : '-';
-            html += `<tr><td class="hour-cell">${hour}</td><td class="minutes-cell">${minutes}</td></tr>`;
+            const hour = String(item.time ?? '').padStart(2, '0');
+            const minutes = item.minute ? String(item.minute).split(' ').join(', ') : '-';
+            html += `<tr><td class="hour-cell">${escapeATACHTML(hour)}</td><td class="minutes-cell">${escapeATACHTML(minutes)}</td></tr>`;
         });
 
         html += `</tbody></table>`;
@@ -46,7 +56,7 @@ const ATAC = {
             const initialLine = lines[0];
 
             const buttonsHtml = lines.map((line, idx) => 
-                `<button type="button" class="line-btn ${idx === 0 ? 'active' : ''}" data-line="${line}">${line}</button>`
+                `<button type="button" class="line-btn ${idx === 0 ? 'active' : ''}" data-line="${escapeATACHTML(line)}">${escapeATACHTML(line)}</button>`
             ).join('');
 
             widget.innerHTML = `
@@ -55,7 +65,7 @@ const ATAC = {
                     <div class="control-inputs">
                         <div class="input-item">
                             <label>Codice Tratta:</label>
-                            <input type="text" class="atac-path-input" value="${initialLine}">
+                            <input type="text" class="atac-path-input" value="${escapeATACHTML(initialLine)}">
                         </div>
                         <div class="input-item">
                             <label>Giorni da oggi:</label>
@@ -84,10 +94,11 @@ const ATAC = {
                     const data = await ATAC.fetchTimetable(line, days);
                     ATAC.renderTable(wrapper, data, line, days);
                 } catch (err) {
+                    const endpoint = `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${encodeURIComponent(line)}&daysFromNow=${encodeURIComponent(days)}`;
                     wrapper.innerHTML = `
                         <div class="timetable-placeholder">
                             Impossibile caricare direttamente (blocco CORS browser).<br>
-                            <a href="https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${line}&daysFromNow=${days}" target="_blank" style="color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">Apri JSON Orari ATAC ➔</a>
+                            <a href="${escapeATACHTML(endpoint)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">Apri JSON Orari ATAC ➔</a>
                         </div>`;
                 }
             };

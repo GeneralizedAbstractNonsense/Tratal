@@ -50,6 +50,12 @@ To identify the specific route codes (`pathCode`) used by ATAC's backend (such a
    `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=CODE&daysFromNow=0`
 5. Extracted the exact `pathCode` values and embedded them directly into HTML attributes (e.g., `data-atac-lines="492A, 163R, 545R, 71A, MEBA, METROB1R, ..."`).
 
+### Importing Personal Routes
+From the PWA home screen, choose **Importa rotte JSON** and select a JSON file with the same structure as [`routes.json`](./routes.json). The imported route list replaces the defaults and is saved locally in that browser on that device; use **Ripristina predefinite** to remove it. Route IDs must be unique, and route steps must use one of the supported types: `atac`, `cotral`, or `trenitalia`.
+
+### Trenitalia Live Departures
+Train departures are read from ViaggiaTreno's departures endpoint using the station code and current Unix timestamp in milliseconds, with two CORS proxy services as fallbacks. Results are destination-filtered, ordered by departure time, and show delay and platform information when provided by the service. If live retrieval fails, use the linked RFI monitor.
+
 ### Weather Data Integration and Local Accuracy
 * **Forecast Accuracy and ilMeteo:** *ilMeteo.it* was chosen as the primary weather reference for external links because it consistently delivers the most precise local forecasts according to my experience.
 * **Real-time Processing and Severity Alerts:** Meteorological data (current temperature, WMO weather condition codes, wind speed and maximum precipitation probability) is fetched dynamically via the Open-Meteo API for both location coordinates. The client-side script parses these metrics to generate contextual alert badges directly within the weather cards flagging severe weather conditions (e.g., rain probability > 50% or winds > 30 km/h) that could disrupt extraurban Cotral buses and road traffic.
@@ -60,7 +66,6 @@ To identify the specific route codes (`pathCode`) used by ATAC's backend (such a
 
 
 ## Incomplete To-Do List
-- [ ] **Trenitalia Scraping / API Integration:** Implement direct status scraping/fetching for FL2 regional trains to display route-specific delays and real-time monitor alerts.
 - [ ] **Cotral Live Route Alerts:** Scrape and parse Cotral advisories for specific extraurban routes.
 - [ ] **Targeted Push Notifications:** Add visual indicators and alert banners dedicated strictly to saved personal routes.
 - [ ] **Redesign:** Replace functional AI-made design with a self-made one.

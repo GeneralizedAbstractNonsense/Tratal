@@ -307,6 +307,37 @@
             gap: 12px;
         }
 
+        .routes-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .routes-action-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text-main);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .routes-action-btn:hover {
+            border-color: var(--primary-border);
+            color: var(--primary);
+        }
+
+        .routes-import-status {
+            min-height: 1.25em;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
         .route-card {
             background-color: var(--surface);
             border: 1px solid var(--border);
@@ -591,6 +622,12 @@
         <main>
             <!-- Routes Section -->
 <section id="section-percorsi" class="tab-content active" role="tabpanel" aria-labelledby="btn-percorsi" aria-hidden="false">
+    <div class="routes-actions">
+        <button type="button" class="routes-action-btn" id="import-routes-button">Importa rotte JSON</button>
+        <button type="button" class="routes-action-btn" id="restore-routes-button">Ripristina predefinite</button>
+        <input type="file" id="routes-file-input" accept=".json,application/json" hidden>
+    </div>
+    <p class="routes-import-status" id="routes-import-status" role="status" aria-live="polite"></p>
     <div class="routes-list" id="routes-container">
         <div class="skeleton"></div>
     </div>
@@ -624,6 +661,7 @@
         </nav>
     </div>
 
+    <script src="js/routes.js"></script>
     <script>
         let allFeedItems = [];
 
@@ -937,13 +975,12 @@
     if (!container) return;
 
     try {
-        const res = await fetch('routes.json');
-        const routes = await res.json();
+        const routes = await RouteStore.load();
 
         container.innerHTML = routes.map(route => `
-            <a href="route.html?id=${route.id}" class="route-card">
+            <a href="route.html?id=${encodeURIComponent(route.id)}" class="route-card">
                 <div class="route-header">
-                    <span class="route-title">${route.title}</span>
+                    <span class="route-title">${RouteStore.escapeHTML(route.title)}</span>
                     <svg class="route-icon-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -951,11 +988,48 @@
                 </div>
             </a>
         `).join('');
-    } catch (e) {
-        container.innerHTML = `<div class="empty-feed">Error in loading routes.json</div>`;
+        return true;
+    } catch (error) {
+        container.textContent = '';
+        const message = document.createElement('div');
+        message.className = 'empty-feed';
+        message.textContent = `Impossibile caricare le rotte: ${error.message}`;
+        container.appendChild(message);
+        return false;
     }
 }
 
+const routesFileInput = document.getElementById('routes-file-input');
+const routesImportStatus = document.getElementById('routes-import-status');
+document.getElementById('import-routes-button').addEventListener('click', () => routesFileInput.click());
+routesFileInput.addEventListener('change', async () => {
+    const file = routesFileInput.files[0];
+    if (!file) return;
+
+    try {
+        RouteStore.save(JSON.parse(await file.text()));
+        const loaded = await loadRoutesList();
+        routesImportStatus.textContent = loaded
+            ? 'Rotte importate e salvate su questo dispositivo.'
+            : 'Rotte salvate, ma non è stato possibile visualizzarle.';
+    } catch (error) {
+        routesImportStatus.textContent = `Importazione non riuscita: ${error.message}`;
+    } finally {
+        routesFileInput.value = '';
+    }
+});
+
+document.getElementById('restore-routes-button').addEventListener('click', async () => {
+    try {
+        RouteStore.reset();
+        const loaded = await loadRoutesList();
+        routesImportStatus.textContent = loaded
+            ? 'Rotte predefinite ripristinate.'
+            : 'Rotte personalizzate rimosse, ma non è stato possibile caricare routes.json.';
+    } catch (error) {
+        routesImportStatus.textContent = `Ripristino non riuscito: ${error.message}`;
+    }
+});
 
 loadRoutesList();
     </script>
