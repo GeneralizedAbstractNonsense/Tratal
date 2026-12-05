@@ -14,7 +14,7 @@ const RouteStore = (() => {
 
     function validate(routes) {
         if (!Array.isArray(routes) || routes.length === 0) {
-            throw new Error('Il JSON deve contenere un array con almeno una rotta.');
+            throw new Error('The JSON file must contain an array with at least one route.');
         }
 
         const ids = new Set();
@@ -22,26 +22,26 @@ const RouteStore = (() => {
             if (!route || typeof route !== 'object' ||
                 typeof route.id !== 'string' || !/^[\w-]+$/.test(route.id) ||
                 typeof route.title !== 'string' || !route.title.trim()) {
-                throw new Error(`La rotta ${routeIndex + 1} deve avere id e title validi.`);
+                throw new Error(`Route ${routeIndex + 1} must have a valid id and title.`);
             }
-            if (ids.has(route.id)) throw new Error(`ID rotta duplicato: ${route.id}.`);
+            if (ids.has(route.id)) throw new Error(`Duplicate route ID: ${route.id}.`);
             ids.add(route.id);
             if (route.link !== undefined && !isHttpUrl(route.link)) {
-                throw new Error(`Il link della rotta "${route.title}" deve iniziare con http:// o https://.`);
+                throw new Error(`The link for "${route.title}" must start with http:// or https://.`);
             }
             if (!Array.isArray(route.options) || route.options.length === 0) {
-                throw new Error(`La rotta "${route.title}" deve contenere almeno un'opzione.`);
+                throw new Error(`Route "${route.title}" must contain at least one option.`);
             }
 
             route.options.forEach((option, optionIndex) => {
                 if (!option || !Array.isArray(option.steps) || option.steps.length === 0) {
-                    throw new Error(`L'opzione ${optionIndex + 1} di "${route.title}" deve contenere almeno uno step.`);
+                    throw new Error(`Option ${optionIndex + 1} of "${route.title}" must contain at least one step.`);
                 }
                 if (option.optTag !== undefined && typeof option.optTag !== 'string') {
-                    throw new Error(`Il campo optTag dell'opzione ${optionIndex + 1} deve essere una stringa.`);
+                    throw new Error(`optTag for option ${optionIndex + 1} must be a string.`);
                 }
                 if (option.optTitle !== undefined && typeof option.optTitle !== 'string') {
-                    throw new Error(`Il campo optTitle dell'opzione ${optionIndex + 1} deve essere una stringa.`);
+                    throw new Error(`optTitle for option ${optionIndex + 1} must be a string.`);
                 }
                 option.steps.forEach((step, stepIndex) => {
                     if (!step || typeof step !== 'object' ||
@@ -50,22 +50,22 @@ const RouteStore = (() => {
                         typeof step.badge !== 'string' ||
                         typeof step.subtitle !== 'string' ||
                         !stepTypes.has(step.type)) {
-                        throw new Error(`Lo step ${stepIndex + 1} dell'opzione ${optionIndex + 1} di "${route.title}" non è valido.`);
+                        throw new Error(`Step ${stepIndex + 1} in option ${optionIndex + 1} of "${route.title}" is invalid.`);
                     }
                     if (step.time !== undefined && typeof step.time !== 'string') {
-                        throw new Error(`Il campo time dello step ${stepIndex + 1} deve essere una stringa.`);
+                        throw new Error(`The time field for step ${stepIndex + 1} must be a string.`);
                     }
                     if (step.type === 'atac' && (typeof step.atacLines !== 'string' || !step.atacLines.trim())) {
-                        throw new Error(`Lo step ATAC ${stepIndex + 1} deve specificare atacLines.`);
+                        throw new Error(`ATAC step ${stepIndex + 1} must specify atacLines.`);
                     }
                     if (step.type === 'cotral' && !isHttpUrl(step.cotralUrl)) {
-                        throw new Error(`Lo step Cotral ${stepIndex + 1} deve specificare un cotralUrl http(s).`);
+                        throw new Error(`Cotral step ${stepIndex + 1} must specify an HTTP(S) cotralUrl.`);
                     }
                     if (step.type === 'trenitalia' && (typeof step.station !== 'string' || !step.station.trim())) {
-                        throw new Error(`Lo step Trenitalia ${stepIndex + 1} deve specificare station.`);
+                        throw new Error(`Trenitalia step ${stepIndex + 1} must specify a station.`);
                     }
                     if (step.rfiUrl !== undefined && !isHttpUrl(step.rfiUrl)) {
-                        throw new Error(`Il campo rfiUrl dello step ${stepIndex + 1} deve iniziare con http:// o https://.`);
+                        throw new Error(`The rfiUrl for step ${stepIndex + 1} must start with http:// or https://.`);
                     }
                 });
             });
@@ -90,12 +90,12 @@ const RouteStore = (() => {
             try {
                 return validate(JSON.parse(savedRoutes));
             } catch (error) {
-                throw new Error(`Le rotte personalizzate salvate non sono valide: ${error.message}`);
+                throw new Error(`The saved custom routes are invalid: ${error.message}`);
             }
         }
 
         const response = await fetch('routes.json');
-        if (!response.ok) throw new Error(`Caricamento routes.json non riuscito (${response.status}).`);
+        if (!response.ok) throw new Error(`Could not load routes.json (${response.status}).`);
         return validate(await response.json());
     }
 

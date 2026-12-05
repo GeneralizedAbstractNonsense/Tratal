@@ -13,12 +13,12 @@ const ATAC = {
     async fetchTimetable(pathCode, daysFromNow = 0) {
         const endpoint = `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${encodeURIComponent(pathCode)}&daysFromNow=${encodeURIComponent(daysFromNow)}`;
         const response = await fetch(endpoint);
-        if (!response.ok) throw new Error('Errore di rete ATAC');
+        if (!response.ok) throw new Error('ATAC network error');
         const data = await response.json();
         if (data.status === 'ok' && Array.isArray(data.timinglist)) {
             return data.timinglist;
         }
-        throw new Error(`Nessun orario trovato per la linea ${pathCode}`);
+        throw new Error(`No timetable found for line ${pathCode}`);
     },
 
     renderTable(container, timinglist, pathCode, days) {
@@ -32,8 +32,8 @@ const ATAC = {
             <table class="atac-table">
                 <thead>
                     <tr>
-                        <th>Ora</th>
-                        <th>Minuti di passaggio (${escapeATACHTML(pathCode)} — Giorno +${escapeATACHTML(days)})</th>
+                        <th>Time</th>
+                        <th>Passing minutes (${escapeATACHTML(pathCode)} — Day +${escapeATACHTML(days)})</th>
                     </tr>
                 </thead>
                 <tbody>`;
@@ -64,18 +64,18 @@ const ATAC = {
                     <div class="lines-list">${buttonsHtml}</div>
                     <div class="control-inputs">
                         <div class="input-item">
-                            <label>Codice Tratta:</label>
+                            <label>Route code:</label>
                             <input type="text" class="atac-path-input" value="${escapeATACHTML(initialLine)}">
                         </div>
                         <div class="input-item">
-                            <label>Giorni da oggi:</label>
+                            <label>Days from today:</label>
                             <input type="number" class="atac-days-input" value="0" min="0" max="7">
                         </div>
-                        <button type="button" class="fetch-btn atac-fetch-btn">Carica Orari</button>
+                        <button type="button" class="fetch-btn atac-fetch-btn">Load timetable</button>
                     </div>
                 </div>
                 <div class="timetable-wrapper">
-                    <div class="timetable-placeholder">Caricamento orari in corso...</div>
+                    <div class="timetable-placeholder">Loading timetable...</div>
                 </div>
             `;
 
@@ -89,7 +89,7 @@ const ATAC = {
                 const days = daysInput.value || '0';
                 if (!line) return;
 
-                wrapper.innerHTML = '<div class="timetable-placeholder">Caricamento in corso...</div>';
+                wrapper.innerHTML = '<div class="timetable-placeholder">Loading...</div>';
                 try {
                     const data = await ATAC.fetchTimetable(line, days);
                     ATAC.renderTable(wrapper, data, line, days);
@@ -97,8 +97,8 @@ const ATAC = {
                     const endpoint = `https://viaggiacon.atac.roma.it/proxy/proxy.ashx?url=url.tpPortalPathTimetable/pathCode=${encodeURIComponent(line)}&daysFromNow=${encodeURIComponent(days)}`;
                     wrapper.innerHTML = `
                         <div class="timetable-placeholder">
-                            Impossibile caricare direttamente (blocco CORS browser).<br>
-                            <a href="${escapeATACHTML(endpoint)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">Apri JSON Orari ATAC ➔</a>
+                            Could not load in the browser because of a CORS restriction.<br>
+                            <a href="${escapeATACHTML(endpoint)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; margin-top:8px; display:inline-block;">Open ATAC timetable JSON ➔</a>
                         </div>`;
                 }
             };

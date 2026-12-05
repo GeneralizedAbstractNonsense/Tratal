@@ -51,10 +51,10 @@ To identify the specific route codes (`pathCode`) used by ATAC's backend (such a
 5. Extracted the exact `pathCode` values and embedded them directly into HTML attributes (e.g., `data-atac-lines="492A, 163R, 545R, 71A, MEBA, METROB1R, ..."`).
 
 ### Importing Personal Routes
-From the PWA home screen, choose **Importa rotte JSON** and select a JSON file with the same structure as [`routes.json`](./routes.json). The imported route list replaces the defaults and is saved locally in that browser on that device; use **Ripristina predefinite** to remove it. Route IDs must be unique, and route steps must use one of the supported types: `atac`, `cotral`, or `trenitalia`.
+From the PWA home screen, choose **Import routes JSON** and select a JSON file with the same structure as [`routes.json`](./routes.json). The imported route list replaces the defaults and is saved locally in that browser on that device; choose **Restore default routes** to remove it. Route IDs must be unique, and route steps must use one of the supported types: `atac`, `cotral`, or `trenitalia`.
 
 ### Trenitalia Live Departures
-Train departures are read from ViaggiaTreno's departures endpoint using the station code and current Unix timestamp in milliseconds, with two CORS proxy services as fallbacks. Results are destination-filtered, ordered by departure time, and show delay and platform information when provided by the service. If live retrieval fails, use the linked RFI monitor.
+Train departures are read from ViaggiaTreno's departures endpoint using the station code and the current date/time formatted for the Europe/Rome time zone, with the CORS.Lol and AllOrigins proxies requested in parallel. Each proxy request times out after six seconds. Results are filtered by the comma-separated destinations configured on each `trenitalia` step, ordered by departure time, and show delay and platform information when provided by the service. If live retrieval fails, use the linked RFI monitor.
 
 ### Weather Data Integration and Local Accuracy
 * **Forecast Accuracy and ilMeteo:** *ilMeteo.it* was chosen as the primary weather reference for external links because it consistently delivers the most precise local forecasts according to my experience.

@@ -24,7 +24,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Casa → Università",
+      "name": "Home → University",
       "short_name": "Uni",
       "url": "./route.html?id=casa-universita",
       "icons": [
@@ -35,8 +35,8 @@
       ]
     },
     {
-      "name": "Casa → Scuola",
-      "short_name": "Scuola",
+      "name": "Home → School",
+      "short_name": "School",
       "url": "./route.html?id=casa-scuola",
       "icons": [
         {
@@ -46,8 +46,8 @@
       ]
     },
     {
-      "name": "Università → Casa",
-      "short_name": "Rientro Uni",
+      "name": "University → Home",
+      "short_name": "Home",
       "url": "./route.html?id=universita-casa",
       "icons": [
         {

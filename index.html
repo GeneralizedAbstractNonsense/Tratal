@@ -623,8 +623,8 @@
             <!-- Routes Section -->
 <section id="section-percorsi" class="tab-content active" role="tabpanel" aria-labelledby="btn-percorsi" aria-hidden="false">
     <div class="routes-actions">
-        <button type="button" class="routes-action-btn" id="import-routes-button">Importa rotte JSON</button>
-        <button type="button" class="routes-action-btn" id="restore-routes-button">Ripristina predefinite</button>
+        <button type="button" class="routes-action-btn" id="import-routes-button">Import routes JSON</button>
+        <button type="button" class="routes-action-btn" id="restore-routes-button">Restore default routes</button>
         <input type="file" id="routes-file-input" accept=".json,application/json" hidden>
     </div>
     <p class="routes-import-status" id="routes-import-status" role="status" aria-live="polite"></p>
@@ -693,7 +693,7 @@
                 tag: 'FL2 Line',
                 tagClass: 'tag-info',
                 time: 'Route Status',
-                title: 'FL2 Roma Tiburtina ⇄ Guidonia ⇄ Tivoli',
+                title: 'FL2 Rome Tiburtina ⇄ Guidonia ⇄ Tivoli',
                 description: 'Commuter trains operating on the Rome-Guidonia route. Check station monitors or Trenitalia Infomobilità for real-time delay updates.',
                 link: 'https://www.trenitalia.com/it/informazioni/infomobilita/notizie-infomobilita.html'
             },
@@ -705,7 +705,7 @@
                 tag: 'Cotral',
                 tagClass: 'tag-info',
                 time: 'Route Status',
-                title: 'Guidonia - Roma Ponte Mammolo Routes',
+                title: 'Guidonia - Rome Ponte Mammolo Routes',
                 description: 'Intercity bus service active along the Tiburtina route. Timetables may vary depending on highway traffic.',
                 link: 'https://www.cotralspa.it/'
             },
@@ -718,7 +718,7 @@
                 tagClass: 'tag-info',
                 time: 'Route Status',
                 title: 'Rome Metro Network (A, B/B1, C)',
-                description: 'Regular service on metro lines with FL2 interchange at Roma Tiburtina station.',
+                description: 'Regular service on metro lines with an FL2 interchange at Rome Tiburtina station.',
                 link: 'https://www.atac.roma.it/'
             }
         ];
@@ -755,7 +755,7 @@
                         if (isStrike) { cat = 'scioperi'; tag = '🚨 Live Strike'; }
                         else if (isFL2) { cat = 'fl2'; tag = 'FL2 Trenitalia'; }
                         else if (isCotral) { cat = 'cotral'; tag = 'Cotral'; }
-                        else if (isAtac) { cat = 'atac'; tag = 'ATAC Roma'; }
+                        else if (isAtac) { cat = 'atac'; tag = 'ATAC Rome'; }
 
                         const rawClean = parseCleanText(item.description);
                         const cleanDesc = rawClean.length > 160 ? rawClean.substring(0, 160) + '...' : rawClean;
@@ -879,7 +879,7 @@
             const headerEl = document.getElementById('app-header');
 
             if (tab === 'percorsi') {
-                // Sposta il meteo sopra l'intestazione
+                // Move the weather widget above the header.
                 if (weatherGrid && headerEl) {
                     headerEl.before(weatherGrid);
                 }
@@ -993,7 +993,7 @@
         container.textContent = '';
         const message = document.createElement('div');
         message.className = 'empty-feed';
-        message.textContent = `Impossibile caricare le rotte: ${error.message}`;
+        message.textContent = `Could not load routes: ${error.message}`;
         container.appendChild(message);
         return false;
     }
@@ -1010,10 +1010,10 @@ routesFileInput.addEventListener('change', async () => {
         RouteStore.save(JSON.parse(await file.text()));
         const loaded = await loadRoutesList();
         routesImportStatus.textContent = loaded
-            ? 'Rotte importate e salvate su questo dispositivo.'
-            : 'Rotte salvate, ma non è stato possibile visualizzarle.';
+            ? 'Routes imported and saved on this device.'
+            : 'Routes were saved, but could not be displayed.';
     } catch (error) {
-        routesImportStatus.textContent = `Importazione non riuscita: ${error.message}`;
+        routesImportStatus.textContent = `Import failed: ${error.message}`;
     } finally {
         routesFileInput.value = '';
     }
@@ -1024,10 +1024,10 @@ document.getElementById('restore-routes-button').addEventListener('click', async
         RouteStore.reset();
         const loaded = await loadRoutesList();
         routesImportStatus.textContent = loaded
-            ? 'Rotte predefinite ripristinate.'
-            : 'Rotte personalizzate rimosse, ma non è stato possibile caricare routes.json.';
+            ? 'Default routes restored.'
+            : 'Custom routes were removed, but routes.json could not be loaded.';
     } catch (error) {
-        routesImportStatus.textContent = `Ripristino non riuscito: ${error.message}`;
+        routesImportStatus.textContent = `Restore failed: ${error.message}`;
     }
 });
 

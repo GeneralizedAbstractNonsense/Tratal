@@ -1,18 +1,18 @@
 [
   {
     "id": "casa-universita",
-    "title": "Casa ➔ Università",
+    "title": "Home ➔ University",
     "link": "https://moovitapp.com/tripplan/roma_e_lazio-61/poi/Biblioteca%20Del%20Dipartimento%20Di%20Matematica%20%22%22Guido%20Castelnuovo%22%22,%20Roma/Guidonia%20%7C%20Piazza%20Baracca,%20Guidonia%20Montecelio/en?customerId=4908&ref=16&af_sub8=%2F&af_sub9=home_page_direction_search_bar_button&fll=41.993746_12.724885&tll=41.901462_12.515295&metroSeoName=Roma_e_Lazio",
     "options": [
       {
         "optTag": "Option 1",
-        "optTitle": "Cotral ➔ Treno ➔ Atac",
+        "optTitle": "Cotral ➔ Train ➔ ATAC",
         "steps": [
           {
             "stepNumber": 1,
             "operator": "Cotral",
             "badge": "Bus",
-            "subtitle": "Guidonia (Aeroporto) ➔ Guidonia Stazione FS",
+            "subtitle": "Guidonia (Airport) ➔ Guidonia FS Station",
             "type": "cotral",
             "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60717&departureStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=60722&arriveStopName=GUIDONIA%20COLLE%20FIORITO%20|%20Stazione%20FS&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
             "label": "Cotral"
@@ -21,7 +21,7 @@
             "stepNumber": 2,
             "operator": "Trenitalia",
             "badge": "Train FL2",
-            "subtitle": "Guidonia Montecelio ➔ Roma Tiburtina",
+            "subtitle": "Guidonia Montecelio ➔ Rome Tiburtina",
             "type": "trenitalia",
             "station": "S08023",
             "filter": "ROMA,TIBURTINA,TERMINI",
@@ -31,8 +31,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table",
-            "time": "+15/20 min per il 163",
+            "subtitle": "Timetable",
+            "time": "+15/20 min for bus 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -40,13 +40,13 @@
       },
       {
         "optTag": "Option 2",
-        "optTitle": "Cotral ➔ 163 ➔ Atac",
+        "optTitle": "Cotral ➔ 163 ➔ ATAC",
         "steps": [
           {
             "stepNumber": 1,
             "operator": "Cotral",
             "badge": "Bus",
-            "subtitle": "Guidonia (Aeroporto) ➔ Ponte Mammolo (Metro B)",
+            "subtitle": "Guidonia (Airport) ➔ Ponte Mammolo (Metro B)",
             "type": "cotral",
             "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60717&departureStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=61303&arriveStopName=ROMA%20|%20Ponte%20Mammolo%20(Metro%20B)&arriveLocalityId=998008305&arriveLocalityName=Roma%20Ponte%20Mammolo&completed=true",
             "label": "Cotral"
@@ -63,8 +63,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table",
-            "time": "+15/20 min per il 163",
+            "subtitle": "Timetable",
+            "time": "+15/20 min for bus 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -72,13 +72,13 @@
       },
       {
         "optTag": "Option 3",
-        "optTitle": "Cotral ➔ Metro B ➔ Atac",
+        "optTitle": "Cotral ➔ Metro B ➔ ATAC",
         "steps": [
           {
             "stepNumber": 1,
             "operator": "Cotral",
             "badge": "Bus",
-            "subtitle": "Guidonia (Aeroporto) ➔ Ponte Mammolo (Metro B)",
+            "subtitle": "Guidonia (Airport) ➔ Ponte Mammolo (Metro B)",
             "type": "cotral",
             "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60717&departureStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=61303&arriveStopName=ROMA%20|%20Ponte%20Mammolo%20(Metro%20B)&arriveLocalityId=998008305&arriveLocalityName=Roma%20Ponte%20Mammolo&completed=true",
             "label": "Cotral"
@@ -95,8 +95,8 @@
             "stepNumber": 3,
             "operator": "ATAC",
             "badge": "Bus",
-            "subtitle": "Time table",
-            "time": "+15/20 min per il 163",
+            "subtitle": "Timetable",
+            "time": "+15/20 min for bus 163",
             "type": "atac",
             "atacLines": "492A, 163R, 545R, 71A"
           }
@@ -106,7 +106,7 @@
   },
   {
   "id": "universita-casa",
-  "title": "Università ➔ Casa",
+  "title": "University ➔ Home",
   "link": "https://moovitapp.com/tripplan/roma_e_lazio-61/poi/Guidonia%20%7C%20Piazza%20Baracca,%20Guidonia%20Montecelio/Biblioteca%20Del%20Dipartimento%20Di%20Matematica%20%22%22Guido%20Castelnuovo%22%22,%20Roma/en?customerId=4908&ref=16&af_sub8=%2F&af_sub9=home_page_direction_search_bar_button&fll=41.901462_12.515295&tll=41.993746_12.724885&metroSeoName=Roma_e_Lazio",
   "options": [
     {
@@ -125,7 +125,7 @@
           "stepNumber": 2,
           "operator": "Cotral",
           "badge": "Bus",
-          "subtitle": "Ponte Mammolo (Metro B) ➔ Guidonia Viale Roma (Aeroporto)",
+          "subtitle": "Ponte Mammolo (Metro B) ➔ Guidonia Viale Roma (Airport)",
           "type": "cotral",
           "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=61303&departureStopName=ROMA%20|%20Ponte%20Mammolo%20(Metro%20B)&departureLocalityId=998008305&departureLocalityName=Roma%20Ponte%20Mammolo&completed=true&lang=it&arriveStopId=60717&arriveStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
           "label": "Cotral"
@@ -134,14 +134,14 @@
     },
     {
       "optTag": "Option 2",
-      "optTitle": "Bus 163/545/71/492 ➔ Treno ➔ Cotral",
+      "optTitle": "Bus 163/545/71/492 ➔ Train ➔ Cotral",
       "steps": [
         {
           "stepNumber": 1,
           "operator": "ATAC",
           "badge": "Bus",
-          "subtitle": "Verano ➔ Stazione Tiburtina",
-          "time": "+0min, +0min, +42min, +43min",
+          "subtitle": "Verano ➔ Tiburtina Station",
+          "time": "+0 min, +0 min, +42 min, +43 min",
           "type": "atac",
           "atacLines": "163A, 545A, 71A, 492R"
         },
@@ -149,7 +149,7 @@
           "stepNumber": 2,
           "operator": "Trenitalia",
           "badge": "Train FL2",
-          "subtitle": "Partenze da Roma Tiburtina verso Guidonia Montecelio",
+          "subtitle": "Departures from Rome Tiburtina to Guidonia Montecelio",
           "type": "trenitalia",
           "station": "S08409",
           "filter": "GUIDONIA,TIVOLI,AVEZZANO,MANDELA,SUBIACO,PESCARA,SULMONA",
@@ -159,7 +159,7 @@
           "stepNumber": 3,
           "operator": "Cotral",
           "badge": "Bus",
-          "subtitle": "Guidonia Colle Fiorito (Stazione FS) ➔ Viale Roma (Aeroporto)",
+          "subtitle": "Guidonia Colle Fiorito (FS Station) ➔ Viale Roma (Airport)",
           "type": "cotral",
           "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60722&departureStopName=GUIDONIA%20COLLE%20FIORITO%20|%20Stazione%20FS&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=60717&arriveStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
           "label": "Cotral"
@@ -175,7 +175,7 @@
           "operator": "ATAC 3NAV",
           "badge": "Bus / Tram",
           "subtitle": "Verano ➔ Policlinico",
-          "time": "+5/10 minuti",
+          "time": "+5/10 minutes",
           "type": "atac",
           "atacLines": "3NAVA"
         },
@@ -183,8 +183,8 @@
           "stepNumber": 2,
           "operator": "Metro B",
           "badge": "Metro",
-          "subtitle": "Policlinico ➔ Ponte Mammolo (Direzione Rebibbia)",
-          "time": "+25/30 minuti",
+          "subtitle": "Policlinico ➔ Ponte Mammolo (towards Rebibbia)",
+          "time": "+25/30 minutes",
           "type": "atac",
           "atacLines": "METROBA"
         },
@@ -192,7 +192,7 @@
           "stepNumber": 3,
           "operator": "Cotral",
           "badge": "Bus",
-          "subtitle": "Ponte Mammolo (Metro B) ➔ Guidonia Viale Roma (Aeroporto)",
+          "subtitle": "Ponte Mammolo (Metro B) ➔ Guidonia Viale Roma (Airport)",
           "type": "cotral",
           "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=61303&departureStopName=ROMA%20|%20Ponte%20Mammolo%20(Metro%20B)&departureLocalityId=998008305&departureLocalityName=Roma%20Ponte%20Mammolo&completed=true&lang=it&arriveStopId=60717&arriveStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
           "label": "Cotral"
@@ -201,14 +201,14 @@
     },
     {
       "optTag": "Option 4",
-      "optTitle": "3NAV ➔ Metro B ➔ Treno ➔ Cotral",
+      "optTitle": "3NAV ➔ Metro B ➔ Train ➔ Cotral",
       "steps": [
         {
           "stepNumber": 1,
           "operator": "ATAC 3NAV",
           "badge": "Bus / Tram",
           "subtitle": "Verano ➔ Policlinico",
-          "time": "+5/10 minuti",
+          "time": "+5/10 minutes",
           "type": "atac",
           "atacLines": "3NAVA"
         },
@@ -216,8 +216,8 @@
           "stepNumber": 2,
           "operator": "Metro B",
           "badge": "Metro",
-          "subtitle": "Policlinico ➔ Roma Tiburtina (Direzione Rebibbia / Jonio)",
-          "time": "+25/30 minuti",
+          "subtitle": "Policlinico ➔ Rome Tiburtina (towards Rebibbia / Jonio)",
+          "time": "+25/30 minutes",
           "type": "atac",
           "atacLines": "METROBA"
         },
@@ -225,7 +225,7 @@
           "stepNumber": 3,
           "operator": "Trenitalia",
           "badge": "Train FL2",
-          "subtitle": "Partenze da Roma Tiburtina verso Guidonia Montecelio",
+          "subtitle": "Departures from Rome Tiburtina to Guidonia Montecelio",
           "type": "trenitalia",
           "station": "S08409",
           "filter": "GUIDONIA,TIVOLI,AVEZZANO,MANDELA,SUBIACO,PESCARA,SULMONA",
@@ -235,7 +235,7 @@
           "stepNumber": 4,
           "operator": "Cotral",
           "badge": "Bus",
-          "subtitle": "Guidonia Colle Fiorito (Stazione FS) ➔ Viale Roma (Aeroporto)",
+          "subtitle": "Guidonia Colle Fiorito (FS Station) ➔ Viale Roma (Airport)",
           "type": "cotral",
           "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60722&departureStopName=GUIDONIA%20COLLE%20FIORITO%20|%20Stazione%20FS&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=60717&arriveStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
           "label": "Cotral"
@@ -246,7 +246,7 @@
 },
   {
     "id": "casa-scuola",
-    "title": "Casa ⇄ Scuola",
+    "title": "Home ⇄ School",
     "options": [
       {
         "optTag": "",
@@ -256,7 +256,7 @@
             "stepNumber": 1,
             "operator": "Cotral",
             "badge": "Bus",
-            "subtitle": "Guidonia (Viale Roma - Aeroporto) ➔ Via Morante / Via Tiburtina",
+            "subtitle": "Guidonia (Viale Roma - Airport) ➔ Via Morante / Via Tiburtina",
             "type": "cotral",
             "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60717&departureStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&departureLocalityId=8007880&departureLocalityName=Guidonia%20Montecelio&completed=true&lang=it&arriveStopId=60719&arriveStopName=GUIDONIA%20|%20Via%20Morante%20Via%20Tiburtina&arriveLocalityId=8001858&arriveLocalityName=Bagni%20di%20Tivoli&completed=true",
             "label": "Cotral"
@@ -265,7 +265,7 @@
             "stepNumber": 2,
             "operator": "Cotral",
             "badge": "Bus",
-            "subtitle": "Via Morante / Via Tiburtina ➔ Guidonia (Viale Roma - Aeroporto)",
+            "subtitle": "Via Morante / Via Tiburtina ➔ Guidonia (Viale Roma - Airport)",
             "type": "cotral",
             "cotralUrl": "https://cotralspa.it/ricerca-orari/?search=bus&lang=it&departureStopId=60719&departureStopName=GUIDONIA%20|%20Via%20Morante%20Via%20Tiburtina&departureLocalityId=8001858&departureLocalityName=Bagni%20di%20Tivoli&completed=true&lang=it&arriveStopId=60717&arriveStopName=GUIDONIA%20|%20Viale%20Roma%20(Aeroporto)&arriveLocalityId=8007880&arriveLocalityName=Guidonia%20Montecelio&completed=true",
             "label": "Cotral"
