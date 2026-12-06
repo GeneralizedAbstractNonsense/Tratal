@@ -1,5 +1,17 @@
 {
   "station": "S08023",
-  "updatedAt": "2026-12-06T01:52:34Z",
-  "departures": []
+  "updatedAt": "2026-12-06T09:48:40Z",
+  "departures": [
+    {
+      "compOrarioPartenza": "11:45",
+      "destinazione": "VALLE DELL'ANIENE-MANDELA-SAMBUCI",
+      "ritardo": null,
+      "binarioEffettivoPartenzaDescrizione": null,
+      "binarioProgrammatoPartenzaDescrizione": null,
+      "compTipologiaTreno": "regionale",
+      "numeroTreno": 20794,
+      "codOrigine": "S08217",
+      "dataPartenzaTreno": 1796511600000
+    }
+  ]
 }
