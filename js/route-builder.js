@@ -4,6 +4,7 @@
     const preview = document.getElementById('json-preview');
     const importFile = document.getElementById('import-file');
     let routes = [];
+    let weatherLocations = [];
     let hasUnsavedChanges = false;
 
     const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -29,6 +30,13 @@
         id,
         title: 'New route',
         options: [makeOption()]
+    });
+
+    const makeWeatherLocation = () => ({
+        name: '',
+        latitude: '',
+        longitude: '',
+        url: ''
     });
 
     function setStatus(message, state = 'ok') {
@@ -70,8 +78,20 @@
         }));
     }
 
+    function getExportConfig() {
+        return {
+            weatherLocations: weatherLocations.map(location => ({
+                name: String(location.name || '').trim(),
+                latitude: String(location.latitude ?? '').trim() ? Number(location.latitude) : NaN,
+                longitude: String(location.longitude ?? '').trim() ? Number(location.longitude) : NaN,
+                ...(String(location.url || '').trim() ? { url: location.url.trim() } : {})
+            })),
+            routes: getExportRoutes()
+        };
+    }
+
     function renderPreview() {
-        preview.textContent = JSON.stringify(getExportRoutes(), null, 2);
+        preview.textContent = JSON.stringify(getExportConfig(), null, 2);
     }
 
     function field(label, value, attributes = '', wide = false, placeholder = '') {
@@ -105,6 +125,37 @@
                     <button class="button button-secondary button-small" type="button" data-action="add-option" data-route="${routeIndex}">＋ Add travel option</button>
                 </div>
             </article>`;
+    }
+
+    function weatherMarkup() {
+        return `
+            <section class="weather-config-card" aria-labelledby="weather-config-title">
+                <div class="route-card-header">
+                    <div>
+                        <h2 id="weather-config-title">Weather locations</h2>
+                        <p class="section-caption">Choose the places shown in the weather widgets.</p>
+                    </div>
+                </div>
+                <div class="weather-locations-list">
+                    ${weatherLocations.map((location, index) => `
+                        <div class="weather-location">
+                            <div class="weather-location-header">
+                                <strong>Location ${index + 1}</strong>
+                                <button class="icon-button danger" type="button" data-action="remove-weather-location" data-weather="${index}" aria-label="Remove weather location ${index + 1}">✕</button>
+                            </div>
+                            <div class="field-grid">
+                                ${field('Location name', location.name, `data-weather="${index}" data-field="name"`, false, 'Guidonia')}
+                                ${field('Latitude', location.latitude, `type="number" step="any" min="-90" max="90" data-weather="${index}" data-field="latitude"`, false, '41.9961')}
+                                ${field('Longitude', location.longitude, `type="number" step="any" min="-180" max="180" data-weather="${index}" data-field="longitude"`, false, '12.7214')}
+                                ${field('Optional forecast link', location.url, `type="url" data-weather="${index}" data-field="url"`, true, 'https://…')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="option-actions">
+                    <button class="button button-secondary button-small" type="button" data-action="add-weather-location">＋ Add weather location</button>
+                </div>
+            </section>`;
     }
 
     function optionMarkup(option, routeIndex, optionIndex) {
@@ -188,8 +239,9 @@
 
     function render() {
         list.innerHTML = routes.length
-            ? routes.map(routeMarkup).join('')
+            ? `${weatherMarkup()}${routes.map(routeMarkup).join('')}`
             : '<p class="empty-state">No routes yet. Add a route to get started, or import a routes JSON file.</p>';
+        if (!routes.length) list.insertAdjacentHTML('afterbegin', weatherMarkup());
         renderPreview();
     }
 
@@ -210,7 +262,9 @@
     list.addEventListener('input', event => {
         const target = event.target;
         if (!target.matches('[data-field]') || target.dataset.field === 'type') return;
-        const owner = fieldOwner(target);
+        const owner = target.dataset.weather !== undefined
+            ? weatherLocations[Number(target.dataset.weather)]
+            : fieldOwner(target);
         if (!owner) return;
         owner[target.dataset.field] = target.value;
         hasUnsavedChanges = true;
@@ -238,6 +292,12 @@
         const stepIndex = Number(button.dataset.step);
 
         switch (button.dataset.action) {
+            case 'add-weather-location':
+                weatherLocations.push(makeWeatherLocation());
+                break;
+            case 'remove-weather-location':
+                weatherLocations.splice(Number(button.dataset.weather), 1);
+                break;
             case 'remove-route':
                 routes.splice(routeIndex, 1);
                 break;
@@ -297,11 +357,12 @@
         try {
             if (hasUnsavedChanges && !window.confirm('Import this file and replace your unexported edits?')) return;
             const imported = JSON.parse(await file.text());
-            RouteStore.validate(imported);
-            routes = imported;
+            const config = RouteStore.validateConfig(imported);
+            routes = config.routes;
+            weatherLocations = config.weatherLocations;
             hasUnsavedChanges = true;
             render();
-            setStatus(`Imported ${routes.length} route${routes.length === 1 ? '' : 's'} from ${file.name}.`);
+            setStatus(`Imported ${routes.length} route${routes.length === 1 ? '' : 's'} and ${weatherLocations.length} weather location${weatherLocations.length === 1 ? '' : 's'} from ${file.name}.`);
         } catch (error) {
             setStatus(`Import failed: ${error.message}`, 'error');
         } finally {
@@ -311,7 +372,7 @@
 
     document.getElementById('export-button').addEventListener('click', () => {
         try {
-            const exported = RouteStore.validate(getExportRoutes());
+            const exported = RouteStore.validateConfig(getExportConfig());
             const blob = new Blob([`${JSON.stringify(exported, null, 2)}\n`], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -320,7 +381,7 @@
             link.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             hasUnsavedChanges = false;
-            setStatus('routes.json downloaded. Import it into Tratal or replace the repository file.');
+            setStatus('routes.json downloaded with routes and weather locations.');
         } catch (error) {
             setStatus(`Cannot export yet: ${error.message}`, 'error');
         }
@@ -328,8 +389,10 @@
 
     async function init() {
         try {
-            routes = await RouteStore.load();
-            setStatus(`Loaded ${routes.length} route${routes.length === 1 ? '' : 's'}. Your edits are not saved until you export.`);
+            const config = await RouteStore.loadConfig();
+            routes = config.routes;
+            weatherLocations = config.weatherLocations;
+            setStatus(`Loaded ${routes.length} route${routes.length === 1 ? '' : 's'} and ${weatherLocations.length} weather location${weatherLocations.length === 1 ? '' : 's'}. Your edits are not saved until you export.`);
         } catch (error) {
             routes = [];
             setStatus(`Could not load default routes: ${error.message} You can still import a file or add a route.`, 'error');

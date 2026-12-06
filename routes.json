@@ -1,4 +1,19 @@
-[
+{
+  "weatherLocations": [
+    {
+      "name": "Guidonia",
+      "latitude": 41.9961,
+      "longitude": 12.7214,
+      "url": "https://www.ilmeteo.it/meteo/Guidonia"
+    },
+    {
+      "name": "Rome",
+      "latitude": 41.8919,
+      "longitude": 12.5113,
+      "url": "https://www.ilmeteo.it/meteo/Roma"
+    }
+  ],
+  "routes": [
   {
     "id": "casa-universita",
     "title": "Home ➔ University",
@@ -274,4 +289,5 @@
       }
     ]
   }
-]
+  ]
+}

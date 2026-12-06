@@ -120,6 +120,10 @@
             transition: all 0.3s ease;
         }
 
+        .weather-grid[hidden] {
+            display: none;
+        }
+
         .weather-card {
             background-color: var(--surface);
             border: 1px solid var(--border);
@@ -188,10 +192,11 @@
 
         .weather-details {
             text-align: right;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             line-height: 1.4;
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .weather-alert-box {
@@ -584,26 +589,7 @@
 
     <div class="container" id="app-container">
         
-        <div class="weather-grid" id="weather-grid" aria-label="Weather Information">
-            <a href="https://www.ilmeteo.it/meteo/Guidonia" target="_blank" rel="noopener noreferrer" class="weather-card" id="weather-card-guidonia">
-                <div class="weather-header">
-                    <span class="weather-city">Guidonia</span>
-                    <span class="weather-condition">Loading...</span>
-                </div>
-                <div class="weather-body">
-                    <div class="skeleton"></div>
-                </div>
-            </a>
-            <a href="https://www.ilmeteo.it/meteo/Roma" target="_blank" rel="noopener noreferrer" class="weather-card" id="weather-card-roma">
-                <div class="weather-header">
-                    <span class="weather-city">Rome</span>
-                    <span class="weather-condition">Loading...</span>
-                </div>
-                <div class="weather-body">
-                    <div class="skeleton"></div>
-                </div>
-            </a>
-        </div>
+        <div class="weather-grid" id="weather-grid" aria-label="Weather Information"></div>
 
         <header id="app-header">
             <div>
@@ -782,11 +768,6 @@
         }
 
         async function fetchWeatherAndAlerts() {
-            const locations = [
-                { cardId: 'weather-card-guidonia', name: 'Guidonia', lat: 41.9961, lon: 12.7214 },
-                { cardId: 'weather-card-roma', name: 'Rome', lat: 41.8919, lon: 12.5113 }
-            ];
-
             const getWeatherInfo = (code) => {
                 if (code === 0) return { icon: '☀️', text: 'Clear' };
                 if (code === 1) return { icon: '🌤️', text: 'Mainly Clear' };
@@ -802,58 +783,105 @@
                 return { icon: '🌡️', text: 'Weather' };
             };
 
-            for (const loc of locations) {
-                const cardEl = document.getElementById(loc.cardId);
-                if (!cardEl) continue;
+            const weatherGrid = document.getElementById('weather-grid');
+            let locations;
+            try {
+                ({ weatherLocations: locations } = await RouteStore.loadConfig());
+            } catch (error) {
+                console.error('Could not load weather locations:', error);
+                weatherGrid.hidden = false;
+                weatherGrid.textContent = `Unable to load weather configuration: ${error.message}`;
+                return;
+            }
 
+            weatherGrid.replaceChildren();
+            weatherGrid.hidden = locations.length === 0;
+            const cards = locations.map(location => {
+                const card = document.createElement(location.url ? 'a' : 'div');
+                card.className = 'weather-card';
+                if (location.url) {
+                    card.href = location.url;
+                    card.target = '_blank';
+                    card.rel = 'noopener noreferrer';
+                }
+
+                const header = document.createElement('div');
+                header.className = 'weather-header';
+                const city = document.createElement('span');
+                city.className = 'weather-city';
+                city.textContent = location.name;
+                const condition = document.createElement('span');
+                condition.className = 'weather-condition';
+                condition.textContent = 'Loading...';
+                header.append(city, condition);
+
+                const body = document.createElement('div');
+                body.className = 'weather-body';
+                const skeleton = document.createElement('div');
+                skeleton.className = 'skeleton';
+                body.append(skeleton);
+                card.append(header, body);
+                weatherGrid.append(card);
+                return { location, card };
+            });
+
+            await Promise.all(cards.map(async ({ location, card }) => {
                 try {
-                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&timezone=Europe%2FRome`);
+                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&timezone=Europe%2FRome`);
+                    if (!res.ok) throw new Error(`Weather API HTTP ${res.status}`);
                     const data = await res.json();
                     
-                    if (data && data.current) {
-                        const temp = Math.round(data.current.temperature_2m);
-                        const code = data.current.weather_code;
-                        const weatherInfo = getWeatherInfo(code);
-                        const precipProb = data.daily?.precipitation_probability_max?.[0] || 0;
-                        const wind = Math.round(data.current.wind_speed_10m || 0);
+                    if (!data || !data.current) throw new Error('Invalid weather response');
 
-                        let alertBadgeHtml = '';
-                        if (code >= 80 || wind > 50) {
-                            alertBadgeHtml = `<div class="weather-alert-box danger">🚨 Alert: Thunderstorm / High Winds (${wind} km/h)</div>`;
-                        } else if (code >= 61 || precipProb > 50 || wind > 30) {
-                            alertBadgeHtml = `<div class="weather-alert-box warning">⚠️ Warning: Rain (${precipProb}%) / Wind (${wind} km/h)</div>`;
-                        } else {
-                            alertBadgeHtml = `<div class="weather-alert-box ok">🌤️ Regular weather conditions</div>`;
-                        }
+                    const temp = Math.round(data.current.temperature_2m);
+                    const code = data.current.weather_code;
+                    const weatherInfo = getWeatherInfo(code);
+                    const precipProb = data.daily?.precipitation_probability_max?.[0] || 0;
+                    const wind = Math.round(data.current.wind_speed_10m || 0);
+                    const maxTemperature = data.daily?.temperature_2m_max?.[0];
+                    const minTemperature = data.daily?.temperature_2m_min?.[0];
+                    const formatDailyTemperature = value =>
+                        value !== null && value !== undefined && Number.isFinite(Number(value))
+                            ? `${Math.round(Number(value))}°`
+                            : '--°';
 
-                        cardEl.innerHTML = `
-                            <div class="weather-header">
-                                <span class="weather-city">${loc.name}</span>
-                                <span class="weather-condition">${weatherInfo.text}</span>
-                            </div>
-                            <div class="weather-body">
-                                <div class="weather-temp-group">
-                                    <span class="weather-icon">${weatherInfo.icon}</span>
-                                    <span class="weather-temp">${temp}°C</span>
-                                </div>
-                                <div class="weather-details">
-                                    <div>☔ Rain: ${precipProb}%</div>
-                                    <div>💨 Wind: ${wind} km/h</div>
-                                </div>
-                            </div>
-                            ${alertBadgeHtml}
-                        `;
+                    let alertBadgeHtml = '';
+                    if (code >= 80 || wind > 50) {
+                        alertBadgeHtml = `<div class="weather-alert-box danger">🚨 Alert: Thunderstorm / High Winds (${wind} km/h)</div>`;
+                    } else if (code >= 61 || precipProb > 50 || wind > 30) {
+                        alertBadgeHtml = `<div class="weather-alert-box warning">⚠️ Warning: Rain (${precipProb}%) / Wind (${wind} km/h)</div>`;
+                    } else {
+                        alertBadgeHtml = `<div class="weather-alert-box ok">🌤️ Regular weather conditions</div>`;
                     }
-                } catch (e) {
-                    cardEl.innerHTML = `
+
+                    card.innerHTML = `
                         <div class="weather-header">
-                            <span class="weather-city">${loc.name}</span>
+                            <span class="weather-city">${RouteStore.escapeHTML(location.name)}</span>
+                            <span class="weather-condition">${weatherInfo.text}</span>
+                        </div>
+                        <div class="weather-body">
+                            <div class="weather-temp-group">
+                                <span class="weather-icon">${weatherInfo.icon}</span>
+                                <span class="weather-temp">${temp}°C</span>
+                            </div>
+                            <div class="weather-details">
+                                <div aria-label="Today's high ${formatDailyTemperature(maxTemperature)} and low ${formatDailyTemperature(minTemperature)}">↑ ${formatDailyTemperature(maxTemperature)} · ↓ ${formatDailyTemperature(minTemperature)}</div>
+                                <div>☔${precipProb}% · 💨${wind} km/h</div>
+                            </div>
+                        </div>
+                        ${alertBadgeHtml}
+                    `;
+                } catch (e) {
+                    const message = e instanceof Error ? e.message : 'Unknown error';
+                    card.innerHTML = `
+                        <div class="weather-header">
+                            <span class="weather-city">${RouteStore.escapeHTML(location.name)}</span>
                             <span class="weather-condition">Not available</span>
                         </div>
-                        <div class="weather-alert-box warning">⚠️ Unable to load weather data</div>
+                        <div class="weather-alert-box warning">⚠️ Unable to load weather data (${RouteStore.escapeHTML(message)})</div>
                     `;
                 }
-            }
+            }));
         }
 
         async function loadAllFeedData() {
@@ -1010,6 +1038,7 @@ routesFileInput.addEventListener('change', async () => {
     try {
         RouteStore.save(JSON.parse(await file.text()));
         const loaded = await loadRoutesList();
+        await fetchWeatherAndAlerts();
         routesImportStatus.textContent = loaded
             ? 'Routes imported and saved on this device.'
             : 'Routes were saved, but could not be displayed.';
@@ -1024,6 +1053,7 @@ document.getElementById('restore-routes-button').addEventListener('click', async
     try {
         RouteStore.reset();
         const loaded = await loadRoutesList();
+        await fetchWeatherAndAlerts();
         routesImportStatus.textContent = loaded
             ? 'Default routes restored.'
             : 'Custom routes were removed, but routes.json could not be loaded.';

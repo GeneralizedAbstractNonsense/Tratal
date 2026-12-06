@@ -1,6 +1,20 @@
 const RouteStore = (() => {
     const storageKey = 'tratal.routes.v1';
     const stepTypes = new Set(['atac', 'cotral', 'trenitalia']);
+    const defaultWeatherLocations = [
+        {
+            name: 'Guidonia',
+            latitude: 41.9961,
+            longitude: 12.7214,
+            url: 'https://www.ilmeteo.it/meteo/Guidonia'
+        },
+        {
+            name: 'Rome',
+            latitude: 41.8919,
+            longitude: 12.5113,
+            url: 'https://www.ilmeteo.it/meteo/Roma'
+        }
+    ];
 
     function isHttpUrl(value) {
         if (typeof value !== 'string') return false;
@@ -74,6 +88,37 @@ const RouteStore = (() => {
         return routes;
     }
 
+    function validateConfig(config) {
+        const routes = Array.isArray(config) ? config : config?.routes;
+        const weatherLocations = Array.isArray(config)
+            ? defaultWeatherLocations
+            : config?.weatherLocations ?? defaultWeatherLocations;
+
+        validate(routes);
+        if (!Array.isArray(weatherLocations)) {
+            throw new Error('weatherLocations must be an array.');
+        }
+
+        weatherLocations.forEach((location, index) => {
+            if (!location || typeof location !== 'object' ||
+                typeof location.name !== 'string' || !location.name.trim() ||
+                typeof location.latitude !== 'number' || !Number.isFinite(location.latitude) ||
+                location.latitude < -90 || location.latitude > 90 ||
+                typeof location.longitude !== 'number' || !Number.isFinite(location.longitude) ||
+                location.longitude < -180 || location.longitude > 180) {
+                throw new Error(`Weather location ${index + 1} must have a name and valid latitude/longitude.`);
+            }
+            if (location.url !== undefined && !isHttpUrl(location.url)) {
+                throw new Error(`The URL for weather location ${index + 1} must start with http:// or https://.`);
+            }
+        });
+
+        return {
+            weatherLocations: weatherLocations.map(location => ({ ...location })),
+            routes
+        };
+    }
+
     function escapeHTML(value) {
         return String(value ?? '').replace(/[&<>"']/g, character => ({
             '&': '&amp;',
@@ -84,11 +129,11 @@ const RouteStore = (() => {
         })[character]);
     }
 
-    async function load() {
+    async function loadConfig() {
         const savedRoutes = localStorage.getItem(storageKey);
         if (savedRoutes !== null) {
             try {
-                return validate(JSON.parse(savedRoutes));
+                return validateConfig(JSON.parse(savedRoutes));
             } catch (error) {
                 throw new Error(`The saved custom routes are invalid: ${error.message}`);
             }
@@ -96,17 +141,21 @@ const RouteStore = (() => {
 
         const response = await fetch('routes.json');
         if (!response.ok) throw new Error(`Could not load routes.json (${response.status}).`);
-        return validate(await response.json());
+        return validateConfig(await response.json());
     }
 
-    function save(routes) {
-        const validatedRoutes = validate(routes);
-        localStorage.setItem(storageKey, JSON.stringify(validatedRoutes));
+    async function load() {
+        return (await loadConfig()).routes;
+    }
+
+    function save(config) {
+        const validatedConfig = validateConfig(config);
+        localStorage.setItem(storageKey, JSON.stringify(validatedConfig));
     }
 
     function reset() {
         localStorage.removeItem(storageKey);
     }
 
-    return { load, save, reset, validate, escapeHTML };
+    return { load, loadConfig, save, reset, validate, validateConfig, escapeHTML };
 })();

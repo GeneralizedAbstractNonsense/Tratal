@@ -52,11 +52,11 @@ For local development, clone the repository and serve its root over HTTP (for ex
 5. To use the file only on one device, open the PWA and choose **Import routes JSON**; the imported routes replace the defaults in that browser.
 6. To publish routes as the repository defaults, replace the repository-root `routes.json` with the exported file and commit/push the change to `main`. Every device using the site will then load the new defaults unless it has its own locally imported routes. Choose **Restore default routes** in the PWA to remove a local override.
 
-Keep route IDs unique and use only the step types `atac`, `cotral`, and `trenitalia`. For Cotral steps, provide the complete timetable URL; for ATAC steps, provide the exact line codes; for train steps, provide a ViaggiaTreno station code, optional comma-separated destination filters, and (optionally) the RFI monitor URL.
+Keep route IDs unique and use only the step types `atac`, `cotral`, and `trenitalia`. For Cotral steps, provide the complete timetable URL; for ATAC steps, provide the exact line codes; for train steps, provide a ViaggiaTreno station code, optional comma-separated destination filters, and (optionally) the RFI monitor URL. The route builder also lets you configure weather locations by name and coordinates (with an optional forecast link); these are exported in `weatherLocations` alongside `routes`. Existing route-only JSON arrays remain importable and use the default weather locations.
 
 ### Trenitalia Departures and Stop Details
 
-The browser cannot directly read ViaggiaTreno because its API does not allow cross-origin browser requests. Instead, [`.github/workflows/refresh-trenitalia.yml`](./.github/workflows/refresh-trenitalia.yml) runs every five minutes and can also be started manually from the repository’s **Actions** tab. It fetches the departures and the official `andamentoTreno` stop list on GitHub Actions, then publishes same-origin JSON files under `data/train-departures/`. A snapshot commit is made only when the data changes. The workflow needs the repository’s default Actions token to have **Read and write permissions** under **Settings → Actions → General → Workflow permissions**, and Actions must be enabled.
+The browser cannot directly read ViaggiaTreno because its API does not allow cross-origin browser requests. Instead, [`.github/workflows/refresh-trenitalia.yml`](./.github/workflows/refresh-trenitalia.yml) scrapes departures and the official `andamentoTreno` stop list every two hours, except from 23:30 to 03:30 Europe/Rome, then publishes same-origin JSON files under `data/train-departures/`. The Trenitalia widget’s **Refresh** button reloads the latest published snapshot; it does not start a new scrape. A snapshot commit is made only when the data changes. The workflow needs the repository’s default Actions token to have **Read and write permissions** under **Settings → Actions → General → Workflow permissions**, and Actions must be enabled.
 
 Train rows expand when tapped to show their stops, scheduled/observed times, platforms, and any reported delay. The stop details are refreshed with the departures feed; the editor does not need API credentials. The feed collects stop lists for up to the first eight trains matching each configured train step’s filter. If you add a train station, update and publish `routes.json`; the workflow discovers station codes and filters from that file. A route imported only into one browser does not change the repository feed, so add its station/filter to the repository file as well if you need stop details for it on the published site.
 
@@ -67,6 +67,8 @@ The route editor uses responsive, touch-friendly controls, clear form labels, vi
 ## Technical Notes
 
 ### ATAC Timetable Integration and Route Code Extraction
+The application retrieves live weather for the configured locations from Open-Meteo, including current conditions and the day's high and low temperatures. The compact high/low values share the existing weather-details area so the cards retain their previous layout.
+
 The application retrieves live timetables for Rome's transit network (ATAC) by querying ATAC's public proxy endpoint (`proxy.ashx`). The frontend script parses server responses and dynamically renders line schedules into containers specified by custom data attributes like `data-atac-lines`.
 
 To identify the specific route codes (`pathCode`) used by ATAC's backend (such as `METROB1R`, `163R`, or `492A`), the following reverse-engineering process was performed using **Waterfox Developer Tools**:

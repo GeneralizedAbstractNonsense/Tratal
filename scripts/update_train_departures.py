@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the static same-origin snapshots used by the Trenitalia widgets."""
 
-from datetime import datetime, timezone
+from datetime import datetime, time as datetime_time, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
@@ -186,7 +186,16 @@ def write_snapshot(station_id, departures):
     print(f"{station_id}: saved {len(departures)} departures")
 
 
+def is_within_quiet_hours(current_time):
+    return current_time >= datetime_time(23, 30) or current_time < datetime_time(3, 30)
+
+
 def main():
+    rome_now = datetime.now(ZoneInfo("Europe/Rome"))
+    if is_within_quiet_hours(rome_now.time()):
+        print(f"Skipping Trenitalia refresh during quiet hours ({rome_now:%H:%M} Europe/Rome).")
+        return
+
     station_filters = get_station_filters()
     station_departures = {
         station_id: fetch_station_departures(station_id)

@@ -66,6 +66,10 @@ h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.5rem); letter-spacing: -0.035em;
 .builder-status[data-state="error"] { color: var(--danger); }
 .builder-list { display: grid; gap: 16px; }
 .route-card, .builder-footer { padding: clamp(16px, 4vw, 24px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.weather-config-card { padding: clamp(16px, 4vw, 24px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.weather-locations-list { display: grid; gap: 12px; }
+.weather-location { padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-muted); }
+.weather-location-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: 0.88rem; }
 .route-card-header, .option-header, .step-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .route-card-header { margin-bottom: 18px; }
 .route-card-header h2, .option-title { margin: 0; font-size: 1.08rem; letter-spacing: -0.015em; }
